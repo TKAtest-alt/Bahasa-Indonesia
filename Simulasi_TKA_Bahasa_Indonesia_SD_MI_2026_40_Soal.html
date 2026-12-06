@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simulasi TKA Bahasa Indonesia SD/MI 2026 — 40 Soal (PG, MCMA &amp; Kategori)</title>
+<style>
+  :root {
+    --primary: #1d4ed8;
+    --primary-dark: #1e3a8a;
+    --primary-light: #3b82f6;
+    --primary-bg: #eff6ff;
+    --primary-border: #bfdbfe;
+    --emerald: #15803d;
+    --emerald-bg: #dcfce7;
+    --warning: #b45309;
+    --warning-bg: #fef3c7;
+    --danger: #b91c1c;
+    --danger-bg: #fee2e2;
+    --gray-50: #f8fafc;
+    --gray-100: #f1f5f9;
+    --gray-200: #e2e8f0;
+    --gray-300: #cbd5e1;
+    --gray-600: #475569;
+    --gray-800: #1e293b;
+    --radius: 12px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background: #f1f5f9;
+    color: var(--gray-800);
+    line-height: 1.6;
+  }
+  header {
+    background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+    color: white;
+    padding: 14px 20px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 3px 12px rgba(30, 58, 138, 0.25);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .brand-wrap { display: flex; align-items: center; gap: 12px; }
+  .emblem {
+    width: 42px; height: 42px; border-radius: 10px;
+    background: rgba(255,255,255,0.18);
+    border: 1.5px solid rgba(255,255,255,0.45);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 0.95rem;
+  }
+  .brand h1 { font-size: 1.04rem; font-weight: 700; }
+  .brand p { font-size: 0.78rem; opacity: 0.92; }
+  .timer-box {
+    background: rgba(255,255,255,0.16);
+    border: 1px solid rgba(255,255,255,0.35);
+    padding: 7px 15px; border-radius: 999px;
+    font-weight: 700; font-size: 1rem;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .timer-box.warning { background: #f59e0b; border-color: #fbbf24; }
+  .timer-box.danger { background: #dc2626; animation: pulse 1s infinite; }
+  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.75; } }
+
+  .container { max-width: 1160px; margin: 20px auto; padding: 0 14px; }
+  .card {
+    background: #fff; border-radius: var(--radius);
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+    padding: 24px; border: 1px solid var(--gray-200);
+  }
+  .start-screen { max-width: 660px; margin: 24px auto; }
+  .header-banner {
+    text-align: center; padding-bottom: 16px; margin-bottom: 18px;
+    border-bottom: 2px dashed var(--primary-border);
+  }
+  .badge {
+    display: inline-block; background: var(--primary-bg); color: var(--primary);
+    border: 1px solid var(--primary-border); font-weight: 700;
+    font-size: 0.76rem; padding: 4px 13px; border-radius: 999px; margin-bottom: 8px;
+  }
+  .info-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 16px 0;
+  }
+  .info-item {
+    background: var(--primary-bg); border: 1px solid var(--primary-border);
+    border-radius: 10px; padding: 11px; text-align: center;
+  }
+  .info-item strong { display: block; font-size: 1.08rem; color: var(--primary); }
+  .info-item span { font-size: 0.78rem; color: var(--gray-600); }
+  .type-pills {
+    display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 18px;
+  }
+  .type-pill {
+    font-size: 0.78rem; font-weight: 600; padding: 4px 10px; border-radius: 6px;
+    background: var(--gray-100); color: var(--gray-800); border: 1px solid var(--gray-300);
+  }
+  .form-group { margin-bottom: 14px; }
+  .form-group label { display: block; font-weight: 600; font-size: 0.88rem; margin-bottom: 5px; }
+  .form-group input {
+    width: 100%; padding: 10px 13px; border: 1px solid var(--gray-300);
+    border-radius: 8px; font-size: 0.94rem;
+  }
+  .form-group input:focus { outline: none; border-color: var(--primary-light); box-shadow: 0 0 0 3px rgba(59,130,246,0.18); }
+
+  /* Exam Grid */
+  .exam-grid {
+    display: grid; grid-template-columns: 1fr 295px; gap: 18px; align-items: start;
+  }
+  @media (max-width: 860px) {
+    .exam-grid { grid-template-columns: 1fr; }
+    .info-grid { grid-template-columns: 1fr; }
+  }
+  .q-header {
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 8px; padding-bottom: 12px; margin-bottom: 14px;
+    border-bottom: 1px solid var(--gray-200);
+  }
+  .q-number { font-weight: 800; font-size: 1.05rem; color: var(--primary); }
+  .q-type-badge {
+    font-size: 0.75rem; font-weight: 700; padding: 3px 10px; border-radius: 999px;
+    background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; margin-left: 6px;
+  }
+  .meta-bar {
+    background: var(--gray-50); border: 1px solid var(--gray-200);
+    border-radius: 8px; padding: 8px 12px; margin-bottom: 14px;
+    font-size: 0.8rem; color: var(--gray-600);
+  }
+  .meta-bar strong { color: var(--primary-dark); }
+
+  .stimulus-box {
+    background: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid var(--primary);
+    border-radius: 0 10px 10px 0; padding: 14px 16px; margin-bottom: 16px;
+  }
+  .stimulus-title {
+    font-weight: 800; font-size: 0.98rem; color: var(--primary-dark); margin-bottom: 10px;
+  }
+  .svg-wrap {
+    margin: 8px 0 12px; text-align: center; background: #fff;
+    padding: 8px; border-radius: 8px; border: 1px solid var(--gray-200);
+  }
+  .svg-wrap svg, .opt-svg-wrap svg { width: 100%; height: auto; display: block; margin: 0 auto; }
+  .stimulus-text {
+    font-size: 0.94rem; white-space: pre-line; color: #1e293b; line-height: 1.65;
+  }
+
+  .question-text {
+    font-weight: 700; font-size: 1rem; margin-bottom: 14px; color: #0f172a; white-space: pre-line;
+  }
+  .instruction-hint {
+    font-size: 0.84rem; font-weight: 600; color: var(--primary); margin-bottom: 10px;
+  }
+
+  /* PG & MCMA Options */
+  .options-list { display: flex; flex-direction: column; gap: 10px; }
+  .option-item {
+    display: flex; align-items: flex-start; gap: 12px;
+    padding: 12px 15px; border: 1.5px solid var(--gray-200);
+    border-radius: 10px; cursor: pointer; transition: all 0.15s ease; background: #fff;
+  }
+  .option-item:hover { border-color: var(--primary-light); background: var(--primary-bg); }
+  .option-item.selected { border-color: var(--primary); background: var(--primary-bg); font-weight: 600; }
+  .option-item input { margin-top: 4px; accent-color: var(--primary); transform: scale(1.18); flex-shrink: 0; }
+  .opt-content { flex: 1; min-width: 0; }
+  .opt-svg-wrap { margin-top: 6px; }
+
+  /* Kategori Table (Benar/Salah, Sesuai/Tidak Sesuai) */
+  .cat-table {
+    width: 100%; border-collapse: collapse; margin-top: 6px; font-size: 0.92rem;
+  }
+  .cat-table th {
+    background: var(--primary-bg); color: var(--primary-dark);
+    font-weight: 700; padding: 10px 12px; border: 1px solid var(--primary-border);
+    text-align: center;
+  }
+  .cat-table th:first-child { text-align: left; }
+  .cat-table td {
+    padding: 11px 12px; border: 1px solid var(--gray-200); vertical-align: middle;
+  }
+  .cat-table td.radio-cell {
+    text-align: center; width: 105px; cursor: pointer;
+  }
+  .cat-table tr:nth-child(even) td { background: var(--gray-50); }
+  .cat-table input[type="radio"] { transform: scale(1.25); accent-color: var(--primary); cursor: pointer; }
+
+  .nav-controls {
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 10px; margin-top: 22px; padding-top: 15px;
+    border-top: 1px solid var(--gray-200);
+  }
+  .btn {
+    padding: 10px 16px; border-radius: 8px; border: none;
+    font-weight: 600; font-size: 0.9rem; cursor: pointer; transition: 0.15s;
+  }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-primary:hover:not(:disabled) { background: var(--primary-dark); }
+  .btn-secondary { background: var(--gray-200); color: var(--gray-800); }
+  .btn-secondary:hover:not(:disabled) { background: var(--gray-300); }
+  .btn-warning { background: #f59e0b; color: #fff; }
+  .btn-warning:hover { background: #d97706; }
+  .btn-success { background: var(--emerald); color: #fff; width: 100%; margin-top: 14px; font-size: 0.96rem; padding: 12px; }
+  .btn-success:hover { background: #14532d; }
+
+  /* Sidebar */
+  .sidebar h3 { font-size: 0.96rem; margin-bottom: 8px; color: var(--primary-dark); }
+  .legend {
+    display: flex; gap: 10px; flex-wrap: wrap; font-size: 0.75rem;
+    margin-bottom: 10px; color: var(--gray-600);
+  }
+  .legend span { display: inline-flex; align-items: center; gap: 4px; }
+  .dot { width: 11px; height: 11px; border-radius: 3px; display: inline-block; }
+  .num-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+  .num-btn {
+    padding: 7px 0; border-radius: 7px; border: 1px solid var(--gray-300);
+    background: #fff; font-weight: 600; font-size: 0.84rem; cursor: pointer; position: relative;
+  }
+  .num-btn.answered { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .num-btn.doubt { background: #f59e0b; color: #fff; border-color: #d97706; }
+  .num-btn.active { outline: 2.5px solid #0f172a; outline-offset: 1px; }
+
+  /* Result Screen */
+  .score-banner {
+    text-align: center; padding: 26px 18px;
+    background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+    border-radius: var(--radius); margin-bottom: 22px; border: 1px solid #93c5fd;
+  }
+  .score-circle {
+    width: 130px; height: 130px; border-radius: 50%; background: #fff;
+    border: 6px solid var(--primary); display: flex; flex-direction: column;
+    align-items: center; justify-content: center; margin: 14px auto;
+    box-shadow: 0 6px 18px rgba(29, 78, 216, 0.16);
+  }
+  .score-circle .big-score { font-size: 2.15rem; font-weight: 800; color: var(--primary); line-height: 1.1; }
+  .score-circle small { font-size: 0.75rem; color: var(--gray-600); font-weight: 700; }
+  .stats-row {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+    max-width: 520px; margin: 14px auto 0;
+  }
+  .stat-box {
+    background: #fff; padding: 10px; border-radius: 10px; border: 1px solid var(--primary-border);
+  }
+  .stat-box strong { display: block; font-size: 1.2rem; }
+  .review-item {
+    border: 1px solid var(--gray-200); border-radius: 10px;
+    padding: 15px; margin-bottom: 14px; background: #fff;
+  }
+  .review-item.correct { border-left: 5px solid var(--emerald); }
+  .review-item.wrong { border-left: 5px solid var(--danger); }
+  .tag-status {
+    display: inline-block; padding: 2px 10px; border-radius: 999px;
+    font-size: 0.76rem; font-weight: 700; margin-bottom: 8px;
+  }
+  .tag-correct { background: var(--emerald-bg); color: var(--emerald); }
+  .tag-wrong { background: var(--danger-bg); color: var(--danger); }
+  .explanation-box {
+    margin-top: 10px; background: var(--primary-bg); border: 1px solid var(--primary-border);
+    padding: 10px 13px; border-radius: 8px; font-size: 0.89rem; color: #1e293b;
+  }
+  footer { text-align: center; padding: 18px; font-size: 0.8rem; color: var(--gray-600); }
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand-wrap">
+    <div class="emblem">TKA</div>
+    <div class="brand">
+      <h1>Simulasi TKA Bahasa Indonesia SD/MI Tahun 2026</h1>
+      <p id="studentDisplay">40 Soal Model Asesmen Nasional • PG, PG Kompleks MCMA, &amp; PG Kompleks Kategori</p>
+    </div>
+  </div>
+  <div class="timer-box" id="timerBox">
+    <span>⏱️ Sisa Waktu:</span>
+    <span id="timerText">60:00</span>
+  </div>
+</header>
+
+<div class="container">
+  <!-- HALAMAN MULAI -->
+  <div class="card start-screen" id="startScreen">
+    <div class="header-banner">
+      <span class="badge">LATIHAN CBT TKA SD/MI 2026</span>
+      <h2>Bahasa Indonesia (40 Soal Lengkap)</h2>
+      <p style="font-size:0.86rem; color:var(--gray-600); margin-top:4px;">
+        Disusun berdasarkan kisi-kisi Kompetensi Pemahaman Tekstual, Pemahaman Inferensial, serta Evaluasi &amp; Apresiasi
+      </p>
+    </div>
+
+    <div class="type-pills">
+      <span class="type-pill">🔘 Pilihan Ganda (Tunggal &amp; Bagan Gambar)</span>
+      <span class="type-pill">☑️ Pilihan Ganda Kompleks - MCMA (Jawaban &gt; 1)</span>
+      <span class="type-pill">📋 Pilihan Ganda Kompleks - Kategori (Tabel Benar/Salah)</span>
+    </div>
+
+    <div class="info-grid">
+      <div class="info-item"><strong>40 Soal</strong><span>11 Wacana Bergambar + Kebahasaan</span></div>
+      <div class="info-item"><strong>60 Menit</strong><span>Timer Mundur Otomatis</span></div>
+      <div class="info-item"><strong>Skor 0–100</strong><span>Kunci &amp; Pembahasan</span></div>
+    </div>
+
+    <div class="form-group">
+      <label for="studentName">Nama Peserta</label>
+      <input type="text" id="studentName" placeholder="Masukkan nama lengkap..." />
+    </div>
+    <div class="form-group">
+      <label for="studentClass">Sekolah / Kelas (Opsional)</label>
+      <input type="text" id="studentClass" placeholder="Contoh: Kelas VI / MI Raudhatul Huda" />
+    </div>
+    <button class="btn btn-primary" style="width:100%; padding:13px; font-size:1rem; margin-top:6px;" onclick="startExam()">
+      Mulai Mengerjakan Simulasi
+    </button>
+  </div>
+
+  <!-- HALAMAN UJIAN -->
+  <div class="exam-grid hidden" id="examScreen">
+    <div class="card">
+      <div class="q-header">
+        <div>
+          <span class="q-number" id="qTitle">Soal Nomor 1 dari 40</span>
+          <span class="q-type-badge" id="qTypeBadge">Pilihan Ganda</span>
+        </div>
+        <span style="font-size:0.84rem; color:var(--gray-600); font-weight:600;" id="answeredCount">Terjawab: 0 / 40</span>
+      </div>
+
+      <div class="meta-bar" id="qMetaBar"></div>
+
+      <div class="stimulus-box hidden" id="stimulusBox">
+        <div class="stimulus-title" id="stimulusTitle"></div>
+        <div class="svg-wrap hidden" id="stimulusSvg"></div>
+        <div class="stimulus-text" id="stimulusText"></div>
+      </div>
+
+      <div class="question-text" id="qText"></div>
+      <div class="instruction-hint" id="qHint"></div>
+      <div id="answerArea"></div>
+
+      <div class="nav-controls">
+        <button class="btn btn-secondary" id="prevBtn" onclick="prevQuestion()">← Sebelumnya</button>
+        <button class="btn btn-warning" id="doubtBtn" onclick="toggleDoubt()">🚩 Ragu-ragu</button>
+        <button class="btn btn-primary" id="nextBtn" onclick="nextQuestion()">Selanjutnya →</button>
+      </div>
+    </div>
+
+    <div class="card sidebar">
+      <h3>Navigasi Nomor Soal</h3>
+      <div class="legend">
+        <span><i class="dot" style="background:var(--primary)"></i> Dijawab</span>
+        <span><i class="dot" style="background:#f59e0b"></i> Ragu</span>
+        <span><i class="dot" style="background:#fff; border:1px solid #cbd5e1"></i> Kosong</span>
+      </div>
+      <div class="num-grid" id="numGrid"></div>
+      <button class="btn btn-success" onclick="confirmSubmit()">Selesai &amp; Lihat Skor</button>
+    </div>
+  </div>
+
+  <!-- HALAMAN HASIL -->
+  <div class="card hidden" id="resultScreen">
+    <div class="score-banner">
+      <span class="badge">HASIL SIMULASI TKA BAHASA INDONESIA SD/MI 2026</span>
+      <h2 id="resStudentInfo">Peserta Ujian</h2>
+      <div class="score-circle">
+        <span class="big-score" id="finalScore">0</span>
+        <small>SKOR AKHIR</small>
+      </div>
+      <p id="gradeLabel" style="font-weight:700; font-size:1.08rem; color:#0f172a;"></p>
+      <p id="timeUsedText" style="font-size:0.85rem; color:var(--gray-600); margin-top:4px;"></p>
+
+      <div class="stats-row">
+        <div class="stat-box"><strong style="color:var(--emerald)" id="statCorrect">0</strong><span>Benar</span></div>
+        <div class="stat-box"><strong style="color:var(--danger)" id="statWrong">0</strong><span>Salah</span></div>
+        <div class="stat-box"><strong style="color:var(--gray-600)" id="statEmpty">0</strong><span>Kosong</span></div>
+      </div>
+
+      <div style="margin-top:16px; display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+        <button class="btn btn-primary" onclick="restartExam()">Ulangi Simulasi</button>
+        <button class="btn btn-secondary" onclick="window.print()">Cetak / Simpan PDF</button>
+      </div>
+    </div>
+
+    <h3 style="margin-bottom:14px; font-size:1.12rem; color:var(--primary-dark);">Kunci Jawaban &amp; Pembahasan Lengkap (40 Soal)</h3>
+    <div id="reviewContainer"></div>
+  </div>
+</div>
+
+<footer>
+  Simulasi TKA Bahasa Indonesia SD/MI Tahun 2026 • Format PG, PG Kompleks MCMA, &amp; PG Kompleks Kategori
+</footer>
+
+<script>
+const STIMULI = {"S1": {"title": "Pesona Kampung Batik Laweyan di Surakarta", "svg": "<svg viewBox=\"0 0 480 185\" width=\"100%\" style=\"max-width:480px;border-radius:10px;border:1px solid #cbd5e1;background:#fefce8\">\n  <rect x=\"0\" y=\"0\" width=\"480\" height=\"36\" fill=\"#854d0e\"/>\n  <text x=\"240\" y=\"23\" font-size=\"13.5\" font-weight=\"bold\" fill=\"#ffffff\" text-anchor=\"middle\">SENTRA WISATA EDUKASI KAMPUNG BATIK LAWEYAN</text>\n  <rect x=\"24\" y=\"52\" width=\"130\" height=\"110\" rx=\"8\" fill=\"#fef3c7\" stroke=\"#b45309\" stroke-width=\"1.5\"/>\n  <circle cx=\"89\" cy=\"88\" r=\"20\" fill=\"#d97706\"/>\n  <path d=\"M77 88 Q89 72 101 88 Q89 104 77 88 Z\" fill=\"#fef3c7\"/>\n  <text x=\"89\" y=\"126\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#78350f\" text-anchor=\"middle\">Motif Khas</text>\n  <text x=\"89\" y=\"143\" font-size=\"10.5\" fill=\"#92400e\" text-anchor=\"middle\">Tirto Tejo &amp; Truntum</text>\n\n  <rect x=\"175\" y=\"52\" width=\"130\" height=\"110\" rx=\"8\" fill=\"#ecfdf5\" stroke=\"#15803d\" stroke-width=\"1.5\"/>\n  <rect x=\"218\" y=\"72\" width=\"44\" height=\"32\" rx=\"4\" fill=\"#16a34a\"/>\n  <text x=\"240\" y=\"92\" font-size=\"10\" font-weight=\"bold\" fill=\"#ffffff\" text-anchor=\"middle\">KUNO</text>\n  <text x=\"240\" y=\"126\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#14532d\" text-anchor=\"middle\">Arsitektur</text>\n  <text x=\"240\" y=\"143\" font-size=\"10.5\" fill=\"#166534\" text-anchor=\"middle\">Tembok Tinggi &amp; Jawa-Eropa</text>\n\n  <rect x=\"326\" y=\"52\" width=\"130\" height=\"110\" rx=\"8\" fill=\"#eff6ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/>\n  <circle cx=\"391\" cy=\"88\" r=\"20\" fill=\"#2563eb\"/>\n  <text x=\"391\" y=\"92\" font-size=\"10\" font-weight=\"bold\" fill=\"#ffffff\" text-anchor=\"middle\">BELAJAR</text>\n  <text x=\"391\" y=\"126\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1e3a8a\" text-anchor=\"middle\">Wisata Edukasi</text>\n  <text x=\"391\" y=\"143\" font-size=\"10.5\" fill=\"#1d4ed8\" text-anchor=\"middle\">Membatik Tulis &amp; Cap</text>\n</svg>", "text": "Kampung Batik Laweyan di Kota Surakarta, Jawa Tengah, merupakan salah satu sentra batik tertua di Indonesia yang sudah ada sejak abad ke-16. Kawasan ini memiliki ciri khas bangunan rumah saudagar batik bertembok tinggi dengan perpaduan gaya arsitektur Jawa dan Eropa. Lorong-lorong sempit di antara tembok tinggi tersebut memberikan suasana teduh dan klasik bagi siapa saja yang berjalan menyusurinya.\n\nSelain menyuguhkan galeri kain batik beragam motif seperti Tirto Tejo, Sidomukti, dan Truntum, Kampung Laweyan juga menjadi \"ruang kelas terbuka\" bagi wisatawan. Pengunjung dapat belajar langsung proses membatik tulis menggunakan canting dan malam panas maupun teknik batik cap. Tak heran jika kawasan ini dijuluki sebagai \"permata sejarah\" di jantung Kota Surakarta."}, "S2": {"title": "Dari Singkong Menjadi Tiwul Instan", "svg": "<svg viewBox=\"0 0 480 175\" width=\"100%\" style=\"max-width:480px;border-radius:10px;border:1px solid #cbd5e1;background:#fff7ed\">\n  <text x=\"240\" y=\"24\" font-size=\"13.5\" font-weight=\"bold\" fill=\"#9a3412\" text-anchor=\"middle\">TRANSFORMASI OLAHAN SINGKONG (GAPLEK → TIWUL)</text>\n  <rect x=\"20\" y=\"45\" width=\"125\" height=\"105\" rx=\"8\" fill=\"#ffffff\" stroke=\"#ea580c\" stroke-width=\"1.5\"/>\n  <text x=\"82\" y=\"70\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#c2410c\" text-anchor=\"middle\">1. Singkong Segar</text>\n  <text x=\"82\" y=\"92\" font-size=\"10.5\" fill=\"#431407\" text-anchor=\"middle\">Dikupas, dicuci,</text>\n  <text x=\"82\" y=\"108\" font-size=\"10.5\" fill=\"#431407\" text-anchor=\"middle\">lalu dijemur hingga</text>\n  <text x=\"82\" y=\"124\" font-size=\"10.5\" fill=\"#431407\" text-anchor=\"middle\">kering (Gaplek)</text>\n\n  <text x=\"162\" y=\"102\" font-size=\"18\" font-weight=\"bold\" fill=\"#ea580c\" text-anchor=\"middle\">→</text>\n\n  <rect x=\"178\" y=\"45\" width=\"125\" height=\"105\" rx=\"8\" fill=\"#ffffff\" stroke=\"#ea580c\" stroke-width=\"1.5\"/>\n  <text x=\"240\" y=\"70\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#c2410c\" text-anchor=\"middle\">2. Penepungan</text>\n  <text x=\"240\" y=\"92\" font-size=\"10.5\" fill=\"#431407\" text-anchor=\"middle\">Gaplek ditumbuk</text>\n  <text x=\"240\" y=\"108\" font-size=\"10.5\" fill=\"#431407\" text-anchor=\"middle\">halus dan diayak</text>\n  <text x=\"240\" y=\"124\" font-size=\"10.5\" fill=\"#431407\" text-anchor=\"middle\">menjadi tepung</text>\n\n  <text x=\"320\" y=\"102\" font-size=\"18\" font-weight=\"bold\" fill=\"#ea580c\" text-anchor=\"middle\">→</text>\n\n  <rect x=\"336\" y=\"45\" width=\"125\" height=\"105\" rx=\"8\" fill=\"#ffffff\" stroke=\"#15803d\" stroke-width=\"1.5\"/>\n  <text x=\"398\" y=\"70\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#15803d\" text-anchor=\"middle\">3. Tiwul Modern</text>\n  <text x=\"398\" y=\"92\" font-size=\"10.5\" fill=\"#14532d\" text-anchor=\"middle\">Dikemas higienis,</text>\n  <text x=\"398\" y=\"108\" font-size=\"10.5\" fill=\"#14532d\" text-anchor=\"middle\">praktis diseduh,</text>\n  <text x=\"398\" y=\"124\" font-size=\"10.5\" fill=\"#14532d\" text-anchor=\"middle\">aneka rasa alami</text>\n</svg>", "text": "Tiwul merupakan makanan pokok tradisional masyarakat di kawasan Pegunungan Sewu, seperti Gunungkidul dan Wonogiri, yang berbahan dasar singkong. Dahulu, tiwul dianggap sebagai makanan pengganti nasi saat musim kemarau panjang melanda sehingga hasil panen padi berkurang. Proses pembuatannya pun memakan waktu berhari-hari karena singkong harus dikupas, dijemur menjadi gaplek, ditumbuk menjadi tepung, diperciki air hingga berbutir, lalu dikukus di atas tungku kayu.\n\nKini, inovasi pelaku usaha mikro mengubah citra tiwul menjadi pangan sehat yang digemari berbagai kalangan. Tiwul diproduksi dalam bentuk kemasan instan yang higienis dan praktis disajikan hanya dengan dikukus sebentar atau diseduh air panas. Selain rasa original gula aren, tiwul modern juga hadir dengan varian pandan, cokelat, dan keju, serta dikenal memiliki indeks glikemik lebih rendah daripada nasi putih."}, "S3": {"title": "Kotak Bekal Kesayangan Nisa", "svg": "<svg viewBox=\"0 0 480 175\" width=\"100%\" style=\"max-width:480px;border-radius:10px;border:1px solid #cbd5e1;background:#f0fdf4\">\n  <rect x=\"20\" y=\"20\" width=\"440\" height=\"135\" rx=\"10\" fill=\"#ffffff\" stroke=\"#16a34a\" stroke-width=\"1.5\"/>\n  <rect x=\"42\" y=\"48\" width=\"110\" height=\"78\" rx=\"12\" fill=\"#22c55e\" stroke=\"#14532d\" stroke-width=\"2\"/>\n  <rect x=\"42\" y=\"48\" width=\"110\" height=\"22\" rx=\"8\" fill=\"#15803d\"/>\n  <text x=\"97\" y=\"96\" font-size=\"12\" font-weight=\"bold\" fill=\"#ffffff\" text-anchor=\"middle\">SI HIJAU</text>\n  <text x=\"97\" y=\"112\" font-size=\"9.5\" fill=\"#dcfce7\" text-anchor=\"middle\">Bekal Sehat</text>\n  <text x=\"305\" y=\"55\" font-size=\"13\" font-weight=\"bold\" fill=\"#14532d\" text-anchor=\"middle\">\"Membawa Bekal dari Rumah\"</text>\n  <text x=\"305\" y=\"80\" font-size=\"11.5\" fill=\"#1e293b\" text-anchor=\"middle\">✓ Lebih higienis dan bergizi seimbang</text>\n  <text x=\"305\" y=\"102\" font-size=\"11.5\" fill=\"#1e293b\" text-anchor=\"middle\">✓ Menghemat uang saku harian</text>\n  <text x=\"305\" y=\"124\" font-size=\"11.5\" fill=\"#1e293b\" text-anchor=\"middle\">✓ Mengurangi sampah kemasan sekali pakai</text>\n</svg>", "text": "Bel istirahat berbunyi nyaring. Nisa, Bagas, dan Tari duduk bersama di bangku taman sekolah.\nNisa: (membuka tas kecilnya) \"Saatnya makan siang! Hari ini Ibu membuatkan nasi goreng sayur di dalam Si Hijau.\"\nBagas: \"Wah, kotak bekalmu selalu rapi, Nis. Tapi, bukankah repot harus mencucinya setiap pulang sekolah?\"\nTari: \"Justru seru, Gas! Aku juga sekarang membawa kotak bekal sendiri dari rumah.\"\nBagas: \"Kalau aku sih lebih praktis jajan makanan bungkus di luar pagar sekolah. Tinggal makan, bungkusnya dibuang, beres!\"\nNisa: \"Gas, jajanan di luar pagar itu sering terbuka dan terkena debu jalanan. Selain itu, sampah plastik dan kertas pembungkusnya menumpuk setiap hari.\"\nTari: \"Betul, Gas. Dengan membawa bekal, kita tahu kebersihan makanannya dan uang saku kita bisa ditabung.\"\nNisa: \"Jangan sampai kita tutup mata terhadap kesehatan diri sendiri dan kebersihan lingkungan sekolah, Gas.\"\nBagas: (terdiam sejenak lalu mengangguk) \"Iya juga, ya. Kemarin perutku sempat sakit setelah jajan sembarangan. Mulai besok aku mau minta Ibu menyiapkan bekal juga, ah!\"\nTari: \"Nah, begitu dong! Besok kita tukar lauk bekal bersama-sama, ya!\" "}, "S4": {"title": "Mengenal Gerhana Bulan Total", "svg": "<svg viewBox=\"0 0 480 185\" width=\"100%\" style=\"max-width:480px;border-radius:10px;border:1px solid #1e293b;background:#0f172a\">\n  <text x=\"240\" y=\"24\" font-size=\"13\" font-weight=\"bold\" fill=\"#f8fafc\" text-anchor=\"middle\">POSISI MATAHARI, BUMI, DAN BULAN SAAT GERHANA BULAN TOTAL</text>\n  <!-- Sun -->\n  <circle cx=\"68\" cy=\"102\" r=\"34\" fill=\"#facc15\"/>\n  <text x=\"68\" y=\"154\" font-size=\"11\" font-weight=\"bold\" fill=\"#fef08a\" text-anchor=\"middle\">Matahari</text>\n  <!-- Shadow cone -->\n  <polygon points=\"220,76 420,56 420,148 220,128\" fill=\"#334155\" opacity=\"0.75\"/>\n  <polygon points=\"220,84 420,76 420,128 220,120\" fill=\"#1e293b\" opacity=\"0.9\"/>\n  <text x=\"325\" y=\"68\" font-size=\"9.5\" fill=\"#94a3b8\" text-anchor=\"middle\">Penumbra</text>\n  <text x=\"325\" y=\"96\" font-size=\"9.5\" fill=\"#cbd5e1\" text-anchor=\"middle\">Umbra Bumi</text>\n  <!-- Earth -->\n  <circle cx=\"220\" cy=\"102\" r=\"24\" fill=\"#2563eb\" stroke=\"#93c5fd\" stroke-width=\"2\"/>\n  <text x=\"220\" y=\"154\" font-size=\"11\" font-weight=\"bold\" fill=\"#93c5fd\" text-anchor=\"middle\">Bumi</text>\n  <!-- Moon in Umbra -->\n  <circle cx=\"385\" cy=\"102\" r=\"13\" fill=\"#dc2626\" stroke=\"#fca5a5\" stroke-width=\"1.5\"/>\n  <text x=\"385\" y=\"154\" font-size=\"11\" font-weight=\"bold\" fill=\"#fca5a5\" text-anchor=\"middle\">Bulan (Umbra)</text>\n</svg>", "text": "Catatan Harian Dafa,\nMalam ini Kakak mengajakku naik ke atap rumah untuk mengamati gerhana bulan total. Gerhana bulan terjadi ketika posisi Matahari, Bumi, dan Bulan berada pada satu garis lurus sehingga Bumi menghalangi cahaya Matahari yang menuju ke Bulan.\n\nAwalnya aku mengira Bulan akan menghilang gelap gulita. Ternyata, saat seluruh bagian Bulan masuk ke dalam bayangan inti Bumi (umbra), Bulan justru tampak berwarna merah tembaga yang memukau! Kakak menjelaskan bahwa warna kemerahan itu terjadi karena sebagian cahaya Matahari dibiaskan oleh atmosfer Bumi. Berbeda dengan gerhana matahari, gerhana bulan aman diamati langsung dengan mata telanjang tanpa kacamata khusus."}, "S5": {"title": "Petualangan Aksara dan Sahabat Angka", "svg": "<svg viewBox=\"0 0 480 175\" width=\"100%\" style=\"max-width:480px;border-radius:10px;border:1px solid #cbd5e1;background:#eff6ff\">\n  <rect x=\"20\" y=\"22\" width=\"132\" height=\"130\" rx=\"8\" fill=\"#ffffff\" stroke=\"#2563eb\" stroke-width=\"1.5\"/>\n  <circle cx=\"86\" cy=\"68\" r=\"22\" fill=\"#3b82f6\"/>\n  <text x=\"86\" y=\"73\" font-size=\"13\" font-weight=\"bold\" fill=\"#ffffff\" text-anchor=\"middle\">Raka</text>\n  <text x=\"86\" y=\"110\" font-size=\"11\" font-weight=\"bold\" fill=\"#1e3a8a\" text-anchor=\"middle\">Tim Cerita</text>\n  <text x=\"86\" y=\"128\" font-size=\"10\" fill=\"#475569\" text-anchor=\"middle\">Menyusun Naskah</text>\n\n  <rect x=\"174\" y=\"22\" width=\"132\" height=\"130\" rx=\"8\" fill=\"#ffffff\" stroke=\"#16a34a\" stroke-width=\"1.5\"/>\n  <polygon points=\"240,45 264,88 216,88\" fill=\"#22c55e\"/>\n  <text x=\"240\" y=\"110\" font-size=\"11\" font-weight=\"bold\" fill=\"#14532d\" text-anchor=\"middle\">Tim Gambar</text>\n  <text x=\"240\" y=\"128\" font-size=\"10\" fill=\"#475569\" text-anchor=\"middle\">Ilustrasi &amp; Sampul</text>\n\n  <rect x=\"328\" y=\"22\" width=\"132\" height=\"130\" rx=\"8\" fill=\"#ffffff\" stroke=\"#d97706\" stroke-width=\"1.5\"/>\n  <rect x=\"372\" y=\"48\" width=\"44\" height=\"38\" rx=\"6\" fill=\"#f59e0b\"/>\n  <text x=\"394\" y=\"110\" font-size=\"11\" font-weight=\"bold\" fill=\"#92400e\" text-anchor=\"middle\">Tim Tata Letak</text>\n  <text x=\"394\" y=\"128\" font-size=\"10\" fill=\"#475569\" text-anchor=\"middle\">Jilid &amp; Daftar Isi</text>\n</svg>", "text": "Kelas VI-A mendapat tugas membuat majalah dinding literasi bertema pelestarian satwa langka. Raka ditunjuk sebagai ketua kelompok. Ia membagi teman-temannya ke dalam tiga tim agar pekerjaan cepat selesai.\n\nTim Cerita yang dipimpin oleh Lutfi bertugas menulis artikel tentang komodo, orangutan, dan cenderawasih. Tim Gambar yang beranggotakan Maya dan Gilang membuat ilustrasi habitat hutan serta menghias bingkai papan majalah dinding. Sementara itu, Tim Tata Letak yang diisi oleh Sinta dan Bimo menyusun potongan artikel, membuat judul utama, serta menempelkan daftar pustaka. Semula Bimo mengeluh karena merasa tugasnya kurang menarik, tetapi Raka meyakinkan bahwa tanpa tata letak yang rapi, tulisan dan gambar yang bagus akan sulit dibaca pengunjung."}, "S6": {"title": "Festival Sekaten di Alun-Alun Keraton", "svg": "<svg viewBox=\"0 0 480 180\" width=\"100%\" style=\"max-width:480px;border-radius:10px;border:1px solid #cbd5e1;background:#fefce8\">\n  <rect x=\"0\" y=\"0\" width=\"480\" height=\"34\" fill=\"#713f12\"/>\n  <text x=\"240\" y=\"22\" font-size=\"13\" font-weight=\"bold\" fill=\"#fef08a\" text-anchor=\"middle\">TRADISI SEKATEN &amp; GREBEG MAULUD</text>\n  <!-- Gunungan -->\n  <polygon points=\"115,48 65,152 165,152\" fill=\"#16a34a\" stroke=\"#14532d\" stroke-width=\"2\"/>\n  <circle cx=\"115\" cy=\"95\" r=\"8\" fill=\"#f97316\"/>\n  <circle cx=\"98\" cy=\"122\" r=\"8\" fill=\"#eab308\"/>\n  <circle cx=\"132\" cy=\"122\" r=\"8\" fill=\"#ef4444\"/>\n  <text x=\"115\" y=\"168\" font-size=\"11\" font-weight=\"bold\" fill=\"#14532d\" text-anchor=\"middle\">Gunungan Hasil Bumi</text>\n\n  <!-- Gamelan -->\n  <rect x=\"225\" y=\"88\" width=\"215\" height=\"58\" rx=\"8\" fill=\"#92400e\"/>\n  <circle cx=\"265\" cy=\"86\" r=\"14\" fill=\"#facc15\" stroke=\"#713f12\" stroke-width=\"2\"/>\n  <circle cx=\"305\" cy=\"86\" r=\"14\" fill=\"#facc15\" stroke=\"#713f12\" stroke-width=\"2\"/>\n  <circle cx=\"345\" cy=\"86\" r=\"14\" fill=\"#facc15\" stroke=\"#713f12\" stroke-width=\"2\"/>\n  <circle cx=\"385\" cy=\"86\" r=\"14\" fill=\"#facc15\" stroke=\"#713f12\" stroke-width=\"2\"/>\n  <text x=\"332\" y=\"122\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#fef3c7\" text-anchor=\"middle\">Gamelan Kyai Gunturmadu</text>\n  <text x=\"332\" y=\"168\" font-size=\"11\" font-weight=\"bold\" fill=\"#713f12\" text-anchor=\"middle\">&amp; Kyai Nagawilaga</text>\n</svg>", "text": "Kirana dan adiknya, Galih, tampak antusias mengikuti ayah dan ibu berkunjung ke perayaan Sekaten di Alun-Alun Utara Keraton Yogyakarta. Tradisi tahunan ini diselenggarakan untuk memperingati kelahiran Nabi Muhammad saw. Sebelumnya, pada tahun lalu mereka hanya menonton siaran langsungnya di televisi karena nenek sedang sakit.\n\nSetibanya di halaman Masjid Gedhe Kauman, mereka mendengar alunan merdu dua perangkat gamelan pusaka, yakni Kyai Gunturmadu dan Kyai Nagawilaga, yang ditabuh bergantian. Kirana juga mencicipi telur asin dan nasi gurih khas Sekaten. Namun, menjelang puncak acara Grebeg Maulud keesokan harinya, hujan lebat turun sejak pagi sehingga mereka tidak dapat menonton arak-arakan gunungan dari dekat. Ayah pun mengajak Kirana dan Galih mengunjungi Museum Keraton agar mereka tetap bisa mempelajari sejarah budaya Jawa dengan gembira."}, "S7": {"title": "Mewujudkan Desa Mandiri Energi Surya", "svg": "<svg viewBox=\"0 0 480 185\" width=\"100%\" style=\"max-width:480px;border-radius:10px;border:1px solid #93c5fd;background:#eff6ff\">\n  <!-- Sun -->\n  <circle cx=\"70\" cy=\"48\" r=\"24\" fill=\"#facc15\"/>\n  <!-- House with solar roof -->\n  <polygon points=\"155,88 240,42 325,88\" fill=\"#1e3a8a\"/>\n  <!-- Solar panel grid on roof -->\n  <rect x=\"200\" y=\"56\" width=\"80\" height=\"24\" fill=\"#38bdf8\" stroke=\"#e0f2fe\" stroke-width=\"1.5\"/>\n  <line x1=\"226\" y1=\"56\" x2=\"226\" y2=\"80\" stroke=\"#e0f2fe\"/>\n  <line x1=\"253\" y1=\"56\" x2=\"253\" y2=\"80\" stroke=\"#e0f2fe\"/>\n  <rect x=\"172\" y=\"88\" width=\"136\" height=\"72\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"1.5\"/>\n  <rect x=\"225\" y=\"116\" width=\"30\" height=\"44\" fill=\"#93c5fd\"/>\n  <!-- Trees -->\n  <circle cx=\"385\" cy=\"112\" r=\"22\" fill=\"#16a34a\"/>\n  <rect x=\"380\" y=\"132\" width=\"10\" height=\"28\" fill=\"#78350f\"/>\n  <circle cx=\"430\" cy=\"118\" r=\"18\" fill=\"#22c55e\"/>\n  <rect x=\"426\" y=\"134\" width=\"8\" height=\"26\" fill=\"#78350f\"/>\n  <text x=\"240\" y=\"176\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1e3a8a\" text-anchor=\"middle\">Ilustrasi Rumah Ramah Lingkungan dengan Panel Surya</text>\n</svg>", "text": "Ketergantungan pada bahan bakar fosil seperti batu bara dan minyak bumi memicu peningkatan emisi karbon yang mempercepat pemanasan global. Untuk mengurangi dampak tersebut, berbagai desa mulai mengembangkan pembangkit listrik tenaga surya (PLTS) atap. Panel surya yang dipasang di atap rumah maupun balai desa menyerap cahaya matahari pada siang hari dan mengubahnya menjadi energi listrik bersih.\n\nEnergi listrik yang dihasilkan tidak hanya menerangi rumah warga pada malam hari, tetapi juga menggerakkan pompa air untuk irigasi sawah dan mengoperasikan mesin pengolah hasil pertanian. Selain menghemat biaya tagihan listrik bulanan warga hingga 40 persen, pemanfaatan energi surya juga menjaga udara desa tetap bersih dan bebas asap. Mari dukung penggunaan energi terbarukan demi kelestarian bumi kita!"}, "S8": {"title": "Janji Sepatu Lari Baru milik Arga", "svg": "<svg viewBox=\"0 0 480 165\" width=\"100%\" style=\"max-width:480px;border-radius:10px;border:1px solid #cbd5e1;background:#fef2f2\">\n  <rect x=\"24\" y=\"22\" width=\"195\" height=\"120\" rx=\"8\" fill=\"#ffffff\" stroke=\"#dc2626\" stroke-width=\"1.5\"/>\n  <text x=\"121\" y=\"54\" font-size=\"12\" font-weight=\"bold\" fill=\"#b91c1c\" text-anchor=\"middle\">Keinginan Awal Arga</text>\n  <text x=\"121\" y=\"80\" font-size=\"11\" fill=\"#1e293b\" text-anchor=\"middle\">Sepatu Lari Impor</text>\n  <text x=\"121\" y=\"102\" font-size=\"13\" font-weight=\"bold\" fill=\"#dc2626\" text-anchor=\"middle\">Rp 850.000</text>\n  <text x=\"121\" y=\"122\" font-size=\"10\" fill=\"#64748b\" text-anchor=\"middle\">(Melebihi anggaran keluarga)</text>\n\n  <text x=\"240\" y=\"88\" font-size=\"20\" font-weight=\"bold\" fill=\"#15803d\" text-anchor=\"middle\">→</text>\n\n  <rect x=\"261\" y=\"22\" width=\"195\" height=\"120\" rx=\"8\" fill=\"#ffffff\" stroke=\"#16a34a\" stroke-width=\"1.5\"/>\n  <text x=\"358\" y=\"54\" font-size=\"12\" font-weight=\"bold\" fill=\"#15803d\" text-anchor=\"middle\">Pilihan Bijak Arga</text>\n  <text x=\"358\" y=\"80\" font-size=\"11\" fill=\"#1e293b\" text-anchor=\"middle\">Sepatu Lari Lokal Berkualitas</text>\n  <text x=\"358\" y=\"102\" font-size=\"13\" font-weight=\"bold\" fill=\"#15803d\" text-anchor=\"middle\">Rp 250.000</text>\n  <text x=\"358\" y=\"122\" font-size=\"10\" fill=\"#166534\" text-anchor=\"middle\">(Nyaman &amp; sisa uang ditabung)</text>\n</svg>", "text": "\"Pokoknya Arga mau sepatu lari merek luar negeri seperti punya Kak Rio sebelum lomba lari antarsekolah bulan depan!\" pinta Arga dengan nada mendesak.\nIbu menarik napas pelan. \"Maaf, Nak. Bulan ini Ayah harus melunasi biaya perbaikan atap rumah yang bocor. Uang tabungan kita belum cukup untuk membeli sepatu semahal itu.\"\nArga sempat cemberut dan masuk ke kamarnya. Namun, saat melihat Ayah pulang sore hari dengan pakaian basah kehujanan setelah bekerja sebagai pengantar paket, hati Arga tersentuh. Ia menyadari betapa keras kerja orang tuanya demi mencukupi kebutuhan keluarga.\n\nMalam harinya, Arga menemui Ayah dan Ibu di ruang tengah. \"Maafkan Arga ya, Yah, Bu. Sepatu lari Arga yang lama sebenarnya masih layak pakai kalau solnya dijahit ulang. Kalaupun perlu ganti, Arga pilih sepatu buatan dalam negeri saja yang harganya terjangkau.\" Ayah tersenyum bangga dan memeluk Arga erat."}, "S9": {"title": "Jangan Menunda Pekerjaan Seperti Kiko", "svg": "<svg viewBox=\"0 0 480 165\" width=\"100%\" style=\"max-width:480px;border-radius:10px;border:1px solid #fdba74;background:#fff7ed\">\n  <rect x=\"24\" y=\"22\" width=\"195\" height=\"120\" rx=\"8\" fill=\"#ffffff\" stroke=\"#f97316\" stroke-width=\"1.5\"/>\n  <text x=\"121\" y=\"50\" font-size=\"12\" font-weight=\"bold\" fill=\"#c2410c\" text-anchor=\"middle\">Kebiasaan Lama Kiko</text>\n  <text x=\"121\" y=\"76\" font-size=\"11\" fill=\"#1e293b\" text-anchor=\"middle\">• Menunda tugas hingga malam</text>\n  <text x=\"121\" y=\"96\" font-size=\"11\" fill=\"#1e293b\" text-anchor=\"middle\">• Sibuk bermain gim ponsel</text>\n  <text x=\"121\" y=\"116\" font-size=\"11\" fill=\"#dc2626\" text-anchor=\"middle\">• Tugas selesai terburu-buru</text>\n\n  <text x=\"240\" y=\"88\" font-size=\"20\" font-weight=\"bold\" fill=\"#15803d\" text-anchor=\"middle\">→</text>\n\n  <rect x=\"261\" y=\"22\" width=\"195\" height=\"120\" rx=\"8\" fill=\"#ffffff\" stroke=\"#16a34a\" stroke-width=\"1.5\"/>\n  <text x=\"358\" y=\"50\" font-size=\"12\" font-weight=\"bold\" fill=\"#15803d\" text-anchor=\"middle\">Perubahan Sikap Kiko</text>\n  <text x=\"358\" y=\"76\" font-size=\"11\" fill=\"#1e293b\" text-anchor=\"middle\">• Mengerjakan PR sepulang sekolah</text>\n  <text x=\"358\" y=\"96\" font-size=\"11\" fill=\"#1e293b\" text-anchor=\"middle\">• Membatasi waktu bermain gim</text>\n  <text x=\"358\" y=\"116\" font-size=\"11\" fill=\"#15803d\" text-anchor=\"middle\">• Nilai tugas meningkat pesat</text>\n</svg>", "text": "Kiko memiliki kebiasaan kurang baik, yaitu selalu menunda-nunda pekerjaan rumah (PR). Setiap pulang sekolah, ia langsung bermain gim di ponsel hingga sore hari. Saat Winda dan Bayu mengajaknya mengerjakan tugas kelompok lebih awal, Kiko selalu beralasan, \"Tenang saja, dikumpulkannya masih hari Jumat, kok!\"\n\nAkibatnya, pada Kamis malam Kiko panik karena tugas kliping IPA-nya belum selesai, sementara lem kertas di rumahnya habis dan toko sudah tutup. Keesokan harinya, Kiko mendapat nilai rendah karena tugasnya tidak rapi. Winda menasihati Kiko, \"Jangan seperti pepatah 'nasi sudah menjadi bubur', Ko. Lebih baik kita mencicil tugas sejak awal supaya hasilnya maksimal.\" Kiko pun menyesal dan berjanji mengatur jadwal belajarnya setiap sore."}, "S10": {"title": "Panen Raya di Kebun Sayur Pak Darman", "svg": "<svg viewBox=\"0 0 480 175\" width=\"100%\" style=\"max-width:480px;border-radius:10px;border:1px solid #bbf7d0;background:#f0fdf4\">\n  <rect x=\"0\" y=\"0\" width=\"480\" height=\"34\" fill=\"#15803d\"/>\n  <text x=\"240\" y=\"22\" font-size=\"13\" font-weight=\"bold\" fill=\"#ffffff\" text-anchor=\"middle\">AKTIVITAS PERTANIAN SAYUR ORGANIK</text>\n  <rect x=\"24\" y=\"50\" width=\"132\" height=\"105\" rx=\"8\" fill=\"#ffffff\" stroke=\"#22c55e\" stroke-width=\"1.5\"/>\n  <text x=\"90\" y=\"82\" font-size=\"12\" font-weight=\"bold\" fill=\"#15803d\" text-anchor=\"middle\">Menggemburkan</text>\n  <text x=\"90\" y=\"100\" font-size=\"12\" font-weight=\"bold\" fill=\"#15803d\" text-anchor=\"middle\">Bedengan</text>\n  <text x=\"90\" y=\"126\" font-size=\"10.5\" fill=\"#475569\" text-anchor=\"middle\">Mencangkul tanah</text>\n  <text x=\"90\" y=\"141\" font-size=\"10.5\" fill=\"#475569\" text-anchor=\"middle\">&amp; memberi kompos</text>\n\n  <rect x=\"174\" y=\"50\" width=\"132\" height=\"105\" rx=\"8\" fill=\"#ffffff\" stroke=\"#16a34a\" stroke-width=\"1.5\"/>\n  <text x=\"240\" y=\"82\" font-size=\"12\" font-weight=\"bold\" fill=\"#15803d\" text-anchor=\"middle\">Merawat</text>\n  <text x=\"240\" y=\"100\" font-size=\"12\" font-weight=\"bold\" fill=\"#15803d\" text-anchor=\"middle\">Tanaman</text>\n  <text x=\"240\" y=\"126\" font-size=\"10.5\" fill=\"#475569\" text-anchor=\"middle\">Menyiram rutin &amp;</text>\n  <text x=\"240\" y=\"141\" font-size=\"10.5\" fill=\"#475569\" text-anchor=\"middle\">menyiangi gulma</text>\n\n  <rect x=\"324\" y=\"50\" width=\"132\" height=\"105\" rx=\"8\" fill=\"#ffffff\" stroke=\"#14532d\" stroke-width=\"1.5\"/>\n  <text x=\"390\" y=\"82\" font-size=\"12\" font-weight=\"bold\" fill=\"#14532d\" text-anchor=\"middle\">Memanen</text>\n  <text x=\"390\" y=\"100\" font-size=\"12\" font-weight=\"bold\" fill=\"#14532d\" text-anchor=\"middle\">Hasil Kebun</text>\n  <text x=\"390\" y=\"126\" font-size=\"10.5\" fill=\"#475569\" text-anchor=\"middle\">Memetik sawi, bayam,</text>\n  <text x=\"390\" y=\"141\" font-size=\"10.5\" fill=\"#475569\" text-anchor=\"middle\">&amp; tomat segar</text>\n</svg>", "text": "Sejak fajar menyingsing, Pak Darman sudah berada di kebun sayurnya di lereng kaki gunung. Dengan tekun ia menggemburkan bedengan tanah, menaburkan pupuk kompos buatan sendiri, serta menyiangi gulma yang tumbuh di sela-sela tanaman sawi dan bayam. Berkat ketelatenannya merawat tanaman setiap hari tanpa pestisida kimia, sayuran di kebun Pak Darman tumbuh subur dan segar.\n\nSebaliknya, tetangga kebunnya yang bernama Hendra sering melewatkan jadwal penyiraman dan membiarkan rumput liar menutupi tanamannya. Saat musim panen tiba, keranjang-keranjang milik Pak Darman penuh terisi sayuran berkualitas tinggi yang langsung diborong pedagang pasar. Melihat keberhasilan itu, Hendra merasa malu sekaligus sadar bahwa hasil panen yang melimpah hanya diraih melalui kerja keras. Pak Darman pun dengan senang hati mengajari Hendra cara merawat bedengan sayur secara teratur."}, "S11": {"title": "Bukan Sekadar Juara Lomba", "svg": "<svg viewBox=\"0 0 480 170\" width=\"100%\" style=\"max-width:480px;border-radius:10px;border:1px solid #ddd6fe;background:#f5f3ff\">\n  <rect x=\"24\" y=\"20\" width=\"432\" height=\"130\" rx=\"10\" fill=\"#ffffff\" stroke=\"#7c3aed\" stroke-width=\"1.5\"/>\n  <circle cx=\"95\" cy=\"85\" r=\"36\" fill=\"#ede9fe\" stroke=\"#7c3aed\" stroke-width=\"2\"/>\n  <text x=\"95\" y=\"82\" font-size=\"12\" font-weight=\"bold\" fill=\"#5b21b6\" text-anchor=\"middle\">Nadira</text>\n  <text x=\"95\" y=\"98\" font-size=\"10\" fill=\"#6d28d9\" text-anchor=\"middle\">Bakat Puisi</text>\n  <text x=\"295\" y=\"54\" font-size=\"13\" font-weight=\"bold\" fill=\"#4c1d95\" text-anchor=\"middle\">Setiap Anak Punya Kelebihan Istimewa</text>\n  <text x=\"295\" y=\"80\" font-size=\"11\" fill=\"#1e293b\" text-anchor=\"middle\">• Fauzan: Juara Catur</text>\n  <text x=\"295\" y=\"100\" font-size=\"11\" fill=\"#1e293b\" text-anchor=\"middle\">• Keisha: Juara Renang</text>\n  <text x=\"295\" y=\"120\" font-size=\"11\" font-weight=\"bold\" fill=\"#6d28d9\" text-anchor=\"middle\">• Nadira: Juara Cipta &amp; Baca Puisi</text>\n</svg>", "text": "Namaku Nadira. Aku sangat gemar menulis dan membaca puisi. Namun, akhir-akhir ini aku sering merasa rendah diri karena sepupuku, Fauzan, baru saja menjuarai turnamen catur tingkat kabupaten, sedangkan teman sebangkuku, Keisha, meraih medali emas lomba renang.\n\n\"Coba kamu rajin berlatih renang seperti Keisha, Dir, pasti badanmu lebih bugar dan bisa ikut kejuaraan,\" ujar Tante Lina suatu sore. Aku sempat mencoba ikut latihan renang selama dua minggu, tetapi aku selalu kelelahan dan tidak menikmatinya. Ibu yang melihatku murung kemudian menghiburku, \"Nadira, setiap anak dikaruniai bakat yang berbeda-beda. Kamu tidak harus menjadi seperti Fauzan atau Keisha untuk membanggakan Ibu.\" Ucapan Ibu membangkitkan kembali semangatku. Aku pun menekuni latihan menulis puisi setiap sore hingga akhirnya karyaku terpilih menjadi juara pertama lomba cipta puisi tingkat provinsi."}};
+const QUESTIONS = [{"no": 1, "stimulus": "S1", "type": "pg", "kompetensi": "Pemahaman Tekstual", "indikator": "Menentukan bagan kerangka isi/informasi dalam teks.", "question": "Bagan manakah yang paling sesuai untuk menggambarkan informasi Kampung Batik Laweyan pada teks?", "options": [{"text": "A. Bagan 1 (Surakarta | Canting | Truntum)", "svg": "<svg viewBox=\"0 0 360 155\" width=\"100%\" style=\"max-width:340px;border-radius:8px;border:1px solid #cbd5e1;background:#f0fdf4\">\n  <rect x=\"115\" y=\"10\" width=\"130\" height=\"26\" rx=\"5\" fill=\"#1e293b\"/>\n  <text x=\"180\" y=\"27\" font-size=\"11\" font-weight=\"bold\" fill=\"#ffffff\" text-anchor=\"middle\">KAMPUNG LAWEYAN</text>\n  <line x1=\"180\" y1=\"36\" x2=\"180\" y2=\"48\" stroke=\"#334155\" stroke-width=\"1.5\"/>\n  <line x1=\"65\" y1=\"48\" x2=\"295\" y2=\"48\" stroke=\"#334155\" stroke-width=\"1.5\"/>\n  <line x1=\"65\" y1=\"48\" x2=\"65\" y2=\"58\" stroke=\"#334155\" stroke-width=\"1.5\"/>\n  <line x1=\"180\" y1=\"48\" x2=\"180\" y2=\"58\" stroke=\"#334155\" stroke-width=\"1.5\"/>\n  <line x1=\"295\" y1=\"48\" x2=\"295\" y2=\"58\" stroke=\"#334155\" stroke-width=\"1.5\"/>\n\n  <rect x=\"15\" y=\"58\" width=\"100\" height=\"22\" rx=\"4\" fill=\"#f472b6\"/>\n  <text x=\"65\" y=\"73\" font-size=\"10\" font-weight=\"bold\" fill=\"#ffffff\" text-anchor=\"middle\">Lokasi</text>\n  <rect x=\"15\" y=\"80\" width=\"100\" height=\"62\" rx=\"4\" fill=\"#ffffff\" stroke=\"#e2e8f0\"/>\n  <text x=\"65\" y=\"114\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#0f172a\" text-anchor=\"middle\">Kota Surakarta</text>\n\n  <rect x=\"130\" y=\"58\" width=\"100\" height=\"22\" rx=\"4\" fill=\"#38bdf8\"/>\n  <text x=\"180\" y=\"73\" font-size=\"10\" font-weight=\"bold\" fill=\"#ffffff\" text-anchor=\"middle\">Motif Batik</text>\n  <rect x=\"130\" y=\"80\" width=\"100\" height=\"62\" rx=\"4\" fill=\"#ffffff\" stroke=\"#e2e8f0\"/>\n  <text x=\"180\" y=\"114\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#0f172a\" text-anchor=\"middle\">Canting</text>\n\n  <rect x=\"245\" y=\"58\" width=\"100\" height=\"22\" rx=\"4\" fill=\"#facc15\"/>\n  <text x=\"295\" y=\"73\" font-size=\"10\" font-weight=\"bold\" fill=\"#0f172a\" text-anchor=\"middle\">Teknik Membatik</text>\n  <rect x=\"245\" y=\"80\" width=\"100\" height=\"62\" rx=\"4\" fill=\"#ffffff\" stroke=\"#e2e8f0\"/>\n  <text x=\"295\" y=\"114\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#0f172a\" text-anchor=\"middle\">Truntum</text>\n</svg>"}, {"text": "B. Bagan 2 (Surakarta | Tirto Tejo | Batik Tulis)", "svg": "<svg viewBox=\"0 0 360 155\" width=\"100%\" style=\"max-width:340px;border-radius:8px;border:1px solid #cbd5e1;background:#f0fdf4\">\n  <rect x=\"115\" y=\"10\" width=\"130\" height=\"26\" rx=\"5\" fill=\"#1e293b\"/>\n  <text x=\"180\" y=\"27\" font-size=\"11\" font-weight=\"bold\" fill=\"#ffffff\" text-anchor=\"middle\">KAMPUNG LAWEYAN</text>\n  <line x1=\"180\" y1=\"36\" x2=\"180\" y2=\"48\" stroke=\"#334155\" stroke-width=\"1.5\"/>\n  <line x1=\"65\" y1=\"48\" x2=\"295\" y2=\"48\" stroke=\"#334155\" stroke-width=\"1.5\"/>\n  <line x1=\"65\" y1=\"48\" x2=\"65\" y2=\"58\" stroke=\"#334155\" stroke-width=\"1.5\"/>\n  <line x1=\"180\" y1=\"48\" x2=\"180\" y2=\"58\" stroke=\"#334155\" stroke-width=\"1.5\"/>\n  <line x1=\"295\" y1=\"48\" x2=\"295\" y2=\"58\" stroke=\"#334155\" stroke-width=\"1.5\"/>\n\n  <rect x=\"15\" y=\"58\" width=\"100\" height=\"22\" rx=\"4\" fill=\"#f472b6\"/>\n  <text x=\"65\" y=\"73\" font-size=\"10\" font-weight=\"bold\" fill=\"#ffffff\" text-anchor=\"middle\">Lokasi</text>\n  <rect x=\"15\" y=\"80\" width=\"100\" height=\"62\" rx=\"4\" fill=\"#ffffff\" stroke=\"#e2e8f0\"/>\n  <text x=\"65\" y=\"114\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#0f172a\" text-anchor=\"middle\">Kota Surakarta</text>\n\n  <rect x=\"130\" y=\"58\" width=\"100\" height=\"22\" rx=\"4\" fill=\"#38bdf8\"/>\n  <text x=\"180\" y=\"73\" font-size=\"10\" font-weight=\"bold\" fill=\"#ffffff\" text-anchor=\"middle\">Motif Batik</text>\n  <rect x=\"130\" y=\"80\" width=\"100\" height=\"62\" rx=\"4\" fill=\"#ffffff\" stroke=\"#e2e8f0\"/>\n  <text x=\"180\" y=\"114\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#0f172a\" text-anchor=\"middle\">Tirto Tejo</text>\n\n  <rect x=\"245\" y=\"58\" width=\"100\" height=\"22\" rx=\"4\" fill=\"#facc15\"/>\n  <text x=\"295\" y=\"73\" font-size=\"10\" font-weight=\"bold\" fill=\"#0f172a\" text-anchor=\"middle\">Teknik Membatik</text>\n  <rect x=\"245\" y=\"80\" width=\"100\" height=\"62\" rx=\"4\" fill=\"#ffffff\" stroke=\"#e2e8f0\"/>\n  <text x=\"295\" y=\"114\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#0f172a\" text-anchor=\"middle\">Batik Tulis</text>\n</svg>"}, {"text": "C. Bagan 3 (Jawa Tengah | Malam Panas | Sidomukti)", "svg": "<svg viewBox=\"0 0 360 155\" width=\"100%\" style=\"max-width:340px;border-radius:8px;border:1px solid #cbd5e1;background:#f0fdf4\">\n  <rect x=\"115\" y=\"10\" width=\"130\" height=\"26\" rx=\"5\" fill=\"#1e293b\"/>\n  <text x=\"180\" y=\"27\" font-size=\"11\" font-weight=\"bold\" fill=\"#ffffff\" text-anchor=\"middle\">KAMPUNG LAWEYAN</text>\n  <line x1=\"180\" y1=\"36\" x2=\"180\" y2=\"48\" stroke=\"#334155\" stroke-width=\"1.5\"/>\n  <line x1=\"65\" y1=\"48\" x2=\"295\" y2=\"48\" stroke=\"#334155\" stroke-width=\"1.5\"/>\n  <line x1=\"65\" y1=\"48\" x2=\"65\" y2=\"58\" stroke=\"#334155\" stroke-width=\"1.5\"/>\n  <line x1=\"180\" y1=\"48\" x2=\"180\" y2=\"58\" stroke=\"#334155\" stroke-width=\"1.5\"/>\n  <line x1=\"295\" y1=\"48\" x2=\"295\" y2=\"58\" stroke=\"#334155\" stroke-width=\"1.5\"/>\n\n  <rect x=\"15\" y=\"58\" width=\"100\" height=\"22\" rx=\"4\" fill=\"#f472b6\"/>\n  <text x=\"65\" y=\"73\" font-size=\"10\" font-weight=\"bold\" fill=\"#ffffff\" text-anchor=\"middle\">Lokasi</text>\n  <rect x=\"15\" y=\"80\" width=\"100\" height=\"62\" rx=\"4\" fill=\"#ffffff\" stroke=\"#e2e8f0\"/>\n  <text x=\"65\" y=\"114\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#0f172a\" text-anchor=\"middle\">Jawa Tengah</text>\n\n  <rect x=\"130\" y=\"58\" width=\"100\" height=\"22\" rx=\"4\" fill=\"#38bdf8\"/>\n  <text x=\"180\" y=\"73\" font-size=\"10\" font-weight=\"bold\" fill=\"#ffffff\" text-anchor=\"middle\">Motif Batik</text>\n  <rect x=\"130\" y=\"80\" width=\"100\" height=\"62\" rx=\"4\" fill=\"#ffffff\" stroke=\"#e2e8f0\"/>\n  <text x=\"180\" y=\"114\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#0f172a\" text-anchor=\"middle\">Malam Panas</text>\n\n  <rect x=\"245\" y=\"58\" width=\"100\" height=\"22\" rx=\"4\" fill=\"#facc15\"/>\n  <text x=\"295\" y=\"73\" font-size=\"10\" font-weight=\"bold\" fill=\"#0f172a\" text-anchor=\"middle\">Teknik Membatik</text>\n  <rect x=\"245\" y=\"80\" width=\"100\" height=\"62\" rx=\"4\" fill=\"#ffffff\" stroke=\"#e2e8f0\"/>\n  <text x=\"295\" y=\"114\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#0f172a\" text-anchor=\"middle\">Sidomukti</text>\n</svg>"}, {"text": "D. Bagan 4 (Surakarta | Tembok Tinggi | Batik Cap)", "svg": "<svg viewBox=\"0 0 360 155\" width=\"100%\" style=\"max-width:340px;border-radius:8px;border:1px solid #cbd5e1;background:#f0fdf4\">\n  <rect x=\"115\" y=\"10\" width=\"130\" height=\"26\" rx=\"5\" fill=\"#1e293b\"/>\n  <text x=\"180\" y=\"27\" font-size=\"11\" font-weight=\"bold\" fill=\"#ffffff\" text-anchor=\"middle\">KAMPUNG LAWEYAN</text>\n  <line x1=\"180\" y1=\"36\" x2=\"180\" y2=\"48\" stroke=\"#334155\" stroke-width=\"1.5\"/>\n  <line x1=\"65\" y1=\"48\" x2=\"295\" y2=\"48\" stroke=\"#334155\" stroke-width=\"1.5\"/>\n  <line x1=\"65\" y1=\"48\" x2=\"65\" y2=\"58\" stroke=\"#334155\" stroke-width=\"1.5\"/>\n  <line x1=\"180\" y1=\"48\" x2=\"180\" y2=\"58\" stroke=\"#334155\" stroke-width=\"1.5\"/>\n  <line x1=\"295\" y1=\"48\" x2=\"295\" y2=\"58\" stroke=\"#334155\" stroke-width=\"1.5\"/>\n\n  <rect x=\"15\" y=\"58\" width=\"100\" height=\"22\" rx=\"4\" fill=\"#f472b6\"/>\n  <text x=\"65\" y=\"73\" font-size=\"10\" font-weight=\"bold\" fill=\"#ffffff\" text-anchor=\"middle\">Lokasi</text>\n  <rect x=\"15\" y=\"80\" width=\"100\" height=\"62\" rx=\"4\" fill=\"#ffffff\" stroke=\"#e2e8f0\"/>\n  <text x=\"65\" y=\"114\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#0f172a\" text-anchor=\"middle\">Kota Surakarta</text>\n\n  <rect x=\"130\" y=\"58\" width=\"100\" height=\"22\" rx=\"4\" fill=\"#38bdf8\"/>\n  <text x=\"180\" y=\"73\" font-size=\"10\" font-weight=\"bold\" fill=\"#ffffff\" text-anchor=\"middle\">Motif Batik</text>\n  <rect x=\"130\" y=\"80\" width=\"100\" height=\"62\" rx=\"4\" fill=\"#ffffff\" stroke=\"#e2e8f0\"/>\n  <text x=\"180\" y=\"114\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#0f172a\" text-anchor=\"middle\">Tembok Tinggi</text>\n\n  <rect x=\"245\" y=\"58\" width=\"100\" height=\"22\" rx=\"4\" fill=\"#facc15\"/>\n  <text x=\"295\" y=\"73\" font-size=\"10\" font-weight=\"bold\" fill=\"#0f172a\" text-anchor=\"middle\">Teknik Membatik</text>\n  <rect x=\"245\" y=\"80\" width=\"100\" height=\"62\" rx=\"4\" fill=\"#ffffff\" stroke=\"#e2e8f0\"/>\n  <text x=\"295\" y=\"114\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#0f172a\" text-anchor=\"middle\">Batik Cap</text>\n</svg>"}], "answer": 1, "explanation": "Berdasarkan teks, lokasi Kampung Laweyan berada di Kota Surakarta, salah satu motif batiknya adalah Tirto Tejo, dan teknik membatiknya meliputi Batik Tulis dan Batik Cap."}, {"no": 2, "stimulus": "S1", "type": "mcma", "kompetensi": "Pemahaman Inferensial", "indikator": "Menjelaskan makna ungkapan yang digunakan dalam teks.", "question": "Apa maksud ungkapan \"ruang kelas terbuka\" dalam teks tersebut?\n(Pilih lebih dari satu jawaban yang benar!)", "options": ["Tempat bagi wisatawan untuk belajar praktik membatik secara langsung di luar sekolah.", "Sekolah dasar negeri yang seluruh ruang belajarnya tidak memiliki atap.", "Kawasan wisata yang memberikan pengalaman edukasi mengenai proses pembuatan batik."], "answer": [0, 2], "explanation": "Ungkapan 'ruang kelas terbuka' bermakna kias sebagai tempat wisata edukasi tempat pengunjung dapat belajar langsung membatik tulis maupun cap."}, {"no": 3, "stimulus": "S1", "type": "kategori", "kompetensi": "Evaluasi dan Apresiasi", "indikator": "Menilai kesesuaian antarunsur dan/atau antarinformasi dalam teks.", "question": "Tiga siswa berdiskusi mengenai kesesuaian judul \"Pesona Kampung Batik Laweyan di Surakarta\" dengan isi teks:\n• Nando: \"Judulnya sudah tepat karena seluruh paragraf membahas daya tarik dan keunikan Kampung Batik Laweyan.\"\n• Sekar: \"Menurutku judulnya kurang tepat karena teksnya lebih banyak membahas sejarah kerajaan di Jawa Tengah.\"\n• Tari: \"Judul itu sesuai karena isinya menggambarkan keindahan arsitektur, motif batik, serta wisata edukasi di Laweyan.\"\n\nTentukan Benar atau Salah untuk setiap pernyataan berikut!", "colLabels": ["Benar", "Salah"], "rows": [{"text": "Pendapat Nando tepat karena isi teks berfokus pada daya tarik Kampung Batik Laweyan.", "answer": 0}, {"text": "Pendapat Sekar tepat karena teks hanya membahas sejarah kerajaan abad ke-16.", "answer": 1}, {"text": "Pendapat Tari tepat karena arsitektur dan wisata membatik dijelaskan dalam teks.", "answer": 0}], "explanation": "Nando dan Tari benar karena teks secara utuh membahas pesona Kampung Batik Laweyan (lokasi, arsitektur, motif, dan edukasi membatik), bukan sejarah kerajaan secara luas."}, {"no": 4, "stimulus": "S2", "type": "mcma", "kompetensi": "Pemahaman Inferensial", "indikator": "Menyusun kesimpulan untuk menentukan relevansi isi dalam teks.", "question": "Mengapa tiwul modern kini mulai digemari oleh berbagai kalangan masyarakat?\n(Pilih lebih dari satu jawaban yang benar!)", "options": ["Penyajiannya praktis karena dikemas dalam bentuk tiwul instan yang higienis.", "Harganya selalu dibagikan secara gratis oleh pemerintah setiap musim kemarau.", "Memiliki varian rasa menarik serta indeks glikemik yang lebih rendah daripada nasi putih."], "answer": [0, 2], "explanation": "Pada paragraf kedua dijelaskan bahwa tiwul modern dikemas instan, higienis, praktis, punya varian rasa (gula aren, pandan, cokelat, keju), serta indeks glikemik lebih rendah dari nasi putih."}, {"no": 5, "stimulus": "S2", "type": "kategori", "kompetensi": "Pemahaman Inferensial", "indikator": "Menyimpulkan perubahan sederhana pada objek dalam teks nonfiksi.", "question": "Apa perbedaan tiwul pada masa dahulu dan masa kini berdasarkan isi teks?\nKlik pada pilihan Dahulu atau Kini untuk setiap pernyataan!", "colLabels": ["Dahulu", "Kini"], "rows": [{"text": "Dikemas secara instan dan praktis diseduh air panas.", "answer": 1}, {"text": "Dijadikan makanan pengganti nasi saat musim kemarau panjang.", "answer": 0}, {"text": "Hadir dengan beragam varian rasa seperti pandan, cokelat, dan keju.", "answer": 1}], "explanation": "Dahulu tiwul menjadi pengganti nasi saat kemarau dan prosesnya memakan waktu lama; kini dikemas instan dengan beragam varian rasa modern."}, {"no": 6, "stimulus": "S2", "type": "pg", "kompetensi": "Pemahaman Tekstual", "indikator": "Mengidentifikasi informasi tersurat dalam teks.", "question": "Berdasarkan teks dan bagan tersebut, apa nama singkong yang telah dikupas dan dijemur hingga kering sebelum ditumbuk menjadi tepung?", "options": ["A. Tungku kayu", "B. Gaplek", "C. Gula aren", "D. Indeks glikemik"], "answer": 1, "explanation": "Dalam teks dan bagan disebutkan bahwa singkong dikupas lalu dijemur hingga kering menjadi gaplek sebelum ditumbuk menjadi tepung."}, {"no": 7, "stimulus": "S3", "type": "mcma", "kompetensi": "Pemahaman Inferensial", "indikator": "Menyimpulkan nilai-nilai yang terdapat dalam teks.", "question": "Nilai positif apa saja yang dapat dipetik dari percakapan Nisa, Bagas, dan Tari?\n(Pilih lebih dari satu jawaban yang benar!)", "options": ["Membawa bekal sendiri membantu menjaga kesehatan tubuh dan kebersihan lingkungan.", "Jajan makanan bungkus di luar pagar selalu lebih hemat daripada membawa bekal.", "Saling mengingatkan teman dengan cara yang baik dapat menumbuhkan kebiasaan positif."], "answer": [0, 2], "explanation": "Cerita menekankan pentingnya membawa bekal demi kebersihan makanan, pengurangan sampah plastik, serta sikap saling mengingatkan teman secara santun."}, {"no": 8, "stimulus": "S3", "type": "pg", "kompetensi": "Pemahaman Inferensial", "indikator": "Menjelaskan makna ungkapan atau idiom dalam teks.", "question": "Makna ungkapan \"tutup mata\" yang diucapkan Nisa pada dialog tersebut adalah ....", "options": ["A. tidur siang di taman sekolah saat jam istirahat", "B. bersikap acuh tak acuh atau mengabaikan masalah kesehatan dan sampah", "C. menutup wajah karena malu tidak membawa uang saku", "D. menghindari sinar matahari yang terik di luar pagar sekolah"], "answer": 1, "explanation": "Ungkapan 'tutup mata' berarti tidak mau tahu atau mengabaikan persoalan yang ada di sekitar."}, {"no": 9, "stimulus": "S3", "type": "kategori", "kompetensi": "Evaluasi dan Apresiasi", "indikator": "Merefleksi peristiwa/kejadian dalam teks dengan kehidupan sehari-hari.", "question": "Raka telah membaca cerita \"Kotak Bekal Kesayangan Nisa\" dan ingin meniru kebiasaan baik Nisa serta Tari.\nTentukan Sesuai atau Tidak Sesuai untuk setiap tindakan yang sebaiknya dilakukan Raka!", "colLabels": ["Sesuai", "Tidak Sesuai"], "rows": [{"text": "Membawa kotak bekal makan siang dan botol minum isi ulang dari rumah.", "answer": 0}, {"text": "Membuang sisa plastik jajanan di kolong meja kelas agar cepat selesai.", "answer": 1}, {"text": "Menyisihkan sebagian uang saku yang dihemat untuk ditabung.", "answer": 0}], "explanation": "Membawa bekal isi ulang dan menabung uang saku sesuai dengan pesan cerita, sedangkan membuang sampah sembarangan bertentangan dengan nilai peduli lingkungan."}, {"no": 10, "stimulus": "S4", "type": "pg", "kompetensi": "Pemahaman Tekstual", "indikator": "Menentukan informasi tersurat pada teks.", "question": "Mengapa Bulan tampak berwarna merah tembaga saat terjadi gerhana bulan total?", "options": ["A. Karena permukaan Bulan terbakar akibat gesekan atmosfer Bumi", "B. Karena sebagian cahaya Matahari dibiaskan oleh atmosfer Bumi menuju Bulan", "C. Karena Bulan bergerak mendekati Matahari secara tiba-tiba", "D. Karena pengamat menggunakan kacamata berlensa merah"], "answer": 1, "explanation": "Dalam teks dijelaskan: '...warna kemerahan itu terjadi karena sebagian cahaya Matahari dibiaskan oleh atmosfer Bumi.'"}, {"no": 11, "stimulus": "S4", "type": "mcma", "kompetensi": "Pemahaman Inferensial", "indikator": "Menyusun inferensi atau kesimpulan isi dalam teks.", "question": "Berdasarkan catatan harian Dafa dan gambar ilustrasi, pernyataan manakah yang tepat mengenai gerhana bulan total?\n(Pilih lebih dari satu jawaban yang benar!)", "options": ["Bumi berada di antara Matahari dan Bulan pada satu garis lurus.", "Gerhana bulan total berbahaya jika dilihat tanpa kacamata pelindung khusus.", "Seluruh bagian Bulan masuk ke dalam bayangan inti (umbra) Bumi."], "answer": [0, 2], "explanation": "Sesuai gambar dan teks, Bumi berada di tengah antara Matahari dan Bulan, dan Bulan masuk seluruhnya ke umbra Bumi. Gerhana bulan aman dilihat langsung dengan mata telanjang."}, {"no": 12, "stimulus": "S4", "type": "pg", "kompetensi": "Evaluasi dan Apresiasi", "indikator": "Menilai kesesuaian antara ilustrasi dengan isi teks.", "question": "Bagaimana kesesuaian antara gambar ilustrasi dengan isi bacaan \"Mengenal Gerhana Bulan Total\"?", "options": ["A. Tidak sesuai karena gambar menunjukkan posisi Bulan berada di antara Matahari dan Bumi", "B. Sangat sesuai karena gambar memperlihatkan posisi Matahari, Bumi, dan Bulan yang berada di dalam umbra sehingga tampak kemerahan", "C. Kurang sesuai karena pada gambar tidak terlihat bayangan umbra maupun penumbra Bumi", "D. Tidak sesuai karena gerhana bulan terjadi pada siang hari saat Matahari terik"], "answer": 1, "explanation": "Ilustrasi secara akurat menggambarkan urutan Matahari – Bumi – Bulan segaris lurus dengan Bulan berada di dalam kerucut umbra berwarna merah tembaga."}, {"no": 13, "stimulus": "S5", "type": "pg", "kompetensi": "Pemahaman Tekstual", "indikator": "Menentukan informasi tersurat dalam teks.", "question": "Siapa saja siswa yang tergabung dalam Tim Tata Letak pada pembuatan majalah dinding kelas VI-A?", "options": ["A. Maya dan Gilang", "B. Sinta dan Bimo", "C. Raka dan Lutfi", "D. Lutfi dan Maya"], "answer": 1, "explanation": "Dalam teks tertulis: 'Sementara itu, Tim Tata Letak yang diisi oleh Sinta dan Bimo menyusun potongan artikel...'"}, {"no": 14, "stimulus": "S5", "type": "mcma", "kompetensi": "Pemahaman Tekstual", "indikator": "Menentukan informasi tersurat dalam teks.", "question": "Apa saja tugas yang dikerjakan oleh Tim Tata Letak berdasarkan bacaan tersebut?\n(Pilih lebih dari satu jawaban yang benar!)", "options": ["Menyusun potongan artikel agar rapi dan mudah dibaca.", "Membuat judul utama serta menempelkan daftar pustaka.", "Menulis artikel tentang komodo, orangutan, dan cenderawasih."], "answer": [0, 1], "explanation": "Tim Tata Letak bertugas menyusun potongan artikel, membuat judul utama, dan menempelkan daftar pustaka, sedangkan penulisan artikel dilakukan oleh Tim Cerita."}, {"no": 15, "stimulus": "S5", "type": "pg", "kompetensi": "Pemahaman Inferensial", "indikator": "Menyimpulkan sifat atau karakter tokoh dalam teks.", "question": "Sifat keteladanan yang ditunjukkan oleh Raka sebagai ketua kelompok adalah ....", "options": ["A. adil dalam membagi tugas dan mampu memotivasi anggota yang berkecil hati", "B. mengerjakan seluruh bagian majalah dinding seorang diri", "C. memarahi Bimo karena mengeluh tentang tugasnya", "D. menyerahkan seluruh keputusan kepada guru kelas"], "answer": 0, "explanation": "Raka membagi tugas secara proporsional ke tiga tim dan meyakinkan Bimo bahwa peran Tim Tata Letak sangat penting bagi keberhasilan karya kelompok."}, {"no": 16, "stimulus": "S6", "type": "pg", "kompetensi": "Pemahaman Tekstual", "indikator": "Menentukan informasi tersurat pada teks.", "question": "Bagaimana cara Kirana dan Galih menyaksikan perayaan Sekaten pada tahun sebelumnya?", "options": ["A. Datang langsung ke halaman Masjid Gedhe Kauman", "B. Menonton siaran langsungnya melalui televisi di rumah", "C. Mengikuti arak-arakan gunungan dari depan keraton", "D. Berkunjung ke Museum Keraton bersama nenek"], "answer": 1, "explanation": "Pada paragraf pertama dijelaskan: 'Sebelumnya, pada tahun lalu mereka hanya menonton siaran langsungnya di televisi karena nenek sedang sakit.'"}, {"no": 17, "stimulus": "S6", "type": "mcma", "kompetensi": "Pemahaman Inferensial", "indikator": "Menyusun kesimpulan berdasarkan unsur intrinsik dalam teks.", "question": "Peristiwa apa yang membuat Kirana dan Galih tetap merasa gembira meskipun gagal menonton arak-arakan gunungan?\n(Pilih lebih dari satu jawaban yang benar!)", "options": ["Ayah mengajak mereka mengunjungi Museum Keraton untuk belajar sejarah budaya Jawa.", "Hujan lebat berhenti seketika sehingga gunungan dibagikan di depan rumah mereka.", "Mereka sebelumnya sudah menikmati alunan gamelan pusaka dan kuliner khas Sekaten."], "answer": [0, 2], "explanation": "Meskipun batal menonton arak-arakan gunungan karena hujan, mereka sudah mendengar gamelan pusaka, mencicipi kuliner Sekaten, serta diajak Ayah ke Museum Keraton."}, {"no": 18, "stimulus": "S6", "type": "pg", "kompetensi": "Evaluasi dan Apresiasi", "indikator": "Merefleksikan pengetahuan baru dari teks dalam kehidupan sehari-hari.", "question": "Berdasarkan sikap keluarga Kirana dalam cerita tersebut, apa yang sebaiknya kamu lakukan jika acara pentas seni di sekolah tertunda akibat hujan deras?", "options": ["A. Mengeluh terus-menerus dan menyalahkan panitia pentas seni", "B. Menerima keadaan dengan lapang dada dan mengisi waktu dengan kegiatan bermanfaat di dalam ruangan", "C. Langsung pulang tanpa berpamitan kepada guru dan teman kelompok", "D. Bersedih sepanjang hari sambil memandangi hujan dari jendela kelas"], "answer": 1, "explanation": "Sikap adaptif dan berlapang dada seperti keluarga Kirana—mengalihkan kegiatan ke Museum Keraton saat hujan—patut diteladani ketika rencana tertunda."}, {"no": 19, "stimulus": "S7", "type": "pg", "kompetensi": "Pemahaman Inferensial", "indikator": "Menjelaskan ide pokok atau fokus utama teks.", "question": "Apa yang menjadi fokus utama dalam teks \"Mewujudkan Desa Mandiri Energi Surya\" tersebut?", "options": ["A. Cara merakit panel surya secara mandiri di bengkel desa", "B. Pemanfaatan dan manfaat pembangkit listrik tenaga surya bagi kehidupan dan lingkungan desa", "C. Larangan total menggunakan pompa air untuk irigasi persawahan", "D. Sejarah penemuan batu bara dan minyak bumi di Indonesia"], "answer": 1, "explanation": "Keseluruhan teks membahas pemanfaatan panel surya di desa beserta manfaat ekonomis dan ekologisnya."}, {"no": 20, "stimulus": "S7", "type": "pg", "kompetensi": "Pemahaman Inferensial", "indikator": "Menyimpulkan isi atau substansi dalam teks.", "question": "Dampak positif jangka panjang yang diharapkan dari peralihan listrik fosil ke energi surya di pedesaan adalah ....", "options": ["A. biaya tagihan listrik warga meningkat dua kali lipat", "B. emisi karbon berkurang dan udara desa tetap bersih bebas asap", "C. sawah warga tidak lagi membutuhkan saluran irigasi", "D. cahaya matahari hanya muncul pada siang hari"], "answer": 1, "explanation": "Teks menjelaskan bahwa energi surya mengurangi ketergantungan bahan bakar fosil pemicu emisi karbon sekaligus menjaga udara tetap bersih."}, {"no": 21, "stimulus": "S7", "type": "mcma", "kompetensi": "Evaluasi dan Apresiasi", "indikator": "Menilai kesesuaian antara ilustrasi dengan isi teks.", "question": "Berdasarkan isi teks, unsur desa mandiri energi surya manakah yang BELUM tampak pada gambar ilustrasi?\n(Pilih lebih dari satu jawaban yang benar!)", "options": ["Pompa air tenaga surya yang mengalirkan air untuk irigasi sawah.", "Panel surya yang terpasang di atas atap rumah warga.", "Mesin pengolah hasil pertanian yang digerakkan oleh energi surya."], "answer": [0, 2], "explanation": "Pada gambar sudah tampak panel surya di atap rumah dan pepohonan hijau, tetapi pompa air irigasi sawah dan mesin pengolah hasil pertanian belum digambarkan."}, {"no": 22, "stimulus": "S8", "type": "pg", "kompetensi": "Pemahaman Tekstual", "indikator": "Menentukan informasi tersurat dalam teks.", "question": "Mengapa Ibu belum dapat membelikan sepatu lari impor yang diinginkan Arga?", "options": ["A. Karena sepatu lari merek tersebut sudah tidak dijual di toko", "B. Karena Ayah harus melunasi biaya perbaikan atap rumah yang bocor sehingga tabungan belum cukup", "C. Karena Arga tidak jadi mengikuti lomba lari antarsekolah", "D. Karena Kak Rio sudah memberikan sepatu lamanya kepada Arga"], "answer": 1, "explanation": "Dalam teks Ibu menjelaskan bahwa bulan itu Ayah harus melunasi biaya perbaikan atap rumah yang bocor sehingga tabungan belum cukup."}, {"no": 23, "stimulus": "S8", "type": "pg", "kompetensi": "Pemahaman Inferensial", "indikator": "Menyimpulkan perasaan dan sifat tokoh dalam teks.", "question": "Bagaimana perubahan perasaan dan sikap Arga setelah melihat Ayah pulang bekerja kehujanan?", "options": ["A. Tetap marah dan mengurung diri di dalam kamar", "B. Tersentuh, merasa bersalah, lalu ikhlas menyesuaikan keinginannya dengan kondisi keluarga", "C. Kecewa kepada Kak Rio karena memamerkan sepatu barunya", "D. Bertekad membatalkan keikutsertaannya dalam lomba lari"], "answer": 1, "explanation": "Melihat pengorbanan Ayah membuat hati Arga tersentuh sehingga ia meminta maaf dengan tulus dan ikhlas memilih sepatu yang terjangkau."}, {"no": 24, "stimulus": "S8", "type": "mcma", "kompetensi": "Evaluasi dan Apresiasi", "indikator": "Merefleksikan pengetahuan baru dari teks dengan kehidupan sehari-hari.", "question": "Setelah membaca kisah Arga, sikap bijak apa yang sebaiknya kamu lakukan ketika menginginkan suatu barang baru?\n(Pilih lebih dari satu jawaban yang benar!)", "options": ["Mempertimbangkan apakah barang lama masih layak pakai atau bisa diperbaiki.", "Memaksa orang tua membelikan barang mahal agar tidak kalah dari teman.", "Menyesuaikan pilihan barang dengan kemampuan keuangan keluarga."], "answer": [0, 2], "explanation": "Refleksi nilai cerita adalah bijak membedakan kebutuhan dan keinginan, merawat barang yang masih layak, serta menghargai kondisi ekonomi orang tua."}, {"no": 25, "stimulus": "S9", "type": "pg", "kompetensi": "Pemahaman Inferensial", "indikator": "Menentukan makna ungkapan/peribahasa sederhana dalam teks.", "question": "Apa maksud peribahasa \"nasi sudah menjadi bubur\" yang diucapkan Winda kepada Kiko?", "options": ["A. Pekerjaan yang sudah terlanjur salah atau terlambat tidak dapat diubah kembali seperti semula, sehingga harus dijadikan pelajaran", "B. Memasak nasi terlalu lama akan membuatnya berubah menjadi bubur yang lezat", "C. Tugas kliping IPA sebaiknya dikerjakan sambil makan bubur di pagi hari", "D. Setiap kesalahan dapat dihapus begitu saja tanpa ada akibatnya"], "answer": 0, "explanation": "Peribahasa 'nasi sudah menjadi bubur' berarti sesuatu yang sudah terlanjur terjadi tidak bisa diulang lagi, sehingga harus dijadikan pelajaran agar tidak terulang."}, {"no": 26, "stimulus": "S9", "type": "pg", "kompetensi": "Pemahaman Inferensial", "indikator": "Menyimpulkan perubahan karakter atau watak tokoh dalam teks.", "question": "Bagaimana perubahan sikap Kiko setelah mendapat nilai rendah pada tugas kliping IPA?", "options": ["A. Tetap bermain gim setiap pulang sekolah tanpa peduli nilai", "B. Menyadari kesalahannya dan berkomitmen mengatur jadwal belajar setiap sore", "C. Menyalahkan Winda dan Bayu karena tidak mengingatkan dirinya", "D. Berhenti mengikuti pelajaran IPA di kelas"], "answer": 1, "explanation": "Di akhir cerita, Kiko menyesali kebiasaan menunda tugas dan berjanji mengatur jadwal belajarnya setiap sore."}, {"no": 27, "stimulus": "S9", "type": "kategori", "kompetensi": "Evaluasi dan Apresiasi", "indikator": "Merefleksikan nilai-nilai keteladanan dalam teks.", "question": "Danu merasa dirinya sering menunda mengerjakan PR seperti Kiko. Berdasarkan pelajaran dari cerita tersebut, tentukan Benar atau Salah untuk setiap langkah yang dapat dilakukan Danu!", "colLabels": ["Benar", "Salah"], "rows": [{"text": "Mencicil pengerjaan tugas sejak hari pertama diberikan guru.", "answer": 0}, {"text": "Menyelesaikan seluruh permainan gim terlebih dahulu sebelum memeriksa jadwal PR.", "answer": 1}, {"text": "Memeriksa kelengkapan alat tulis dan bahan tugas jauh sebelum hari pengumpulan.", "answer": 0}], "explanation": "Mencicil tugas sejak awal dan menyiapkan bahan jauh-jauh hari mencegah kepanikan seperti yang dialami Kiko."}, {"no": 28, "stimulus": "S10", "type": "mcma", "kompetensi": "Pemahaman Tekstual", "indikator": "Menentukan kosakata yang sesuai dengan objek/aktivitas dalam teks.", "question": "Frasa manakah pada teks yang menunjukkan aktivitas merawat kebun sayuran?\n(Pilih lebih dari satu jawaban yang benar!)", "options": ["Menggemburkan bedengan tanah.", "Menyiangi gulma di sela-sela tanaman.", "Memborong sayuran di pasar tradisional."], "answer": [0, 1], "explanation": "'Menggemburkan bedengan tanah' dan 'menyiangi gulma' merupakan kosakata khusus kegiatan pertanian/perkebunan."}, {"no": 29, "stimulus": "S10", "type": "pg", "kompetensi": "Pemahaman Inferensial", "indikator": "Menyimpulkan perubahan karakter tokoh dalam teks.", "question": "Bagaimana sikap Hendra setelah melihat keberhasilan panen raya di kebun Pak Darman?", "options": ["A. Merasa iri dan enggan menyapa Pak Darman lagi", "B. Sadar akan kelalaiannya dan mau belajar cara merawat bedengan sayur secara teratur", "C. Menjual seluruh lahan kebunnya kepada pedagang pasar", "D. Menggunakan pestisida kimia dalam jumlah sangat banyak"], "answer": 1, "explanation": "Hendra menyadari bahwa hasil panen melimpah diraih lewat kerja keras, lalu belajar merawat bedengan sayur dari Pak Darman."}, {"no": 30, "stimulus": "S10", "type": "kategori", "kompetensi": "Evaluasi dan Apresiasi", "indikator": "Menentukan respons emosional terhadap peristiwa/konflik yang dialami tokoh dalam teks.", "question": "Setelah membaca cerita tersebut, tiga siswa memberikan tanggapan:\n• Bagas: \"Aku kagum kepada Pak Darman karena tidak pelit ilmu dan mau mengajari Hendra.\"\n• Sari: \"Aku kesal melihat Hendra yang awalnya malas menyiram tanaman tetapi mengharapkan panen bagus.\"\n• Riko: \"Menurutku Pak Darman seharusnya merahasiakan cara bertaninya agar tidak tersaingi.\"\n\nTentukan Sesuai atau Tidak Sesuai untuk setiap pernyataan tanggapan berikut!", "colLabels": ["Sesuai", "Tidak Sesuai"], "rows": [{"text": "Pendapat Bagas karena Pak Darman dengan senang hati membimbing Hendra di akhir cerita.", "answer": 0}, {"text": "Pendapat Sari karena Hendra memang lalai merawat kebunnya sebelum musim panen.", "answer": 0}, {"text": "Pendapat Riko karena Pak Darman menolak membantu tetangganya.", "answer": 1}], "explanation": "Tanggapan Bagas dan Sari sesuai dengan alur cerita, sedangkan Riko tidak sesuai karena Pak Darman justru tulus berbagi ilmu."}, {"no": 31, "stimulus": "S11", "type": "pg", "kompetensi": "Pemahaman Tekstual", "indikator": "Menentukan informasi tersurat dalam teks.", "question": "Prestasi apa yang berhasil diraih Nadira setelah kembali menekuni bakatnya?", "options": ["A. Medali emas kejuaraan renang antarpelajar", "B. Juara pertama lomba cipta puisi tingkat provinsi", "C. Juara turnamen catur tingkat kabupaten", "D. Juara lomba melukis poster lingkungan"], "answer": 1, "explanation": "Pada kalimat terakhir teks tertulis: '...karyaku terpilih menjadi juara pertama lomba cipta puisi tingkat provinsi.'"}, {"no": 32, "stimulus": "S11", "type": "pg", "kompetensi": "Pemahaman Inferensial", "indikator": "Menyimpulkan sifat atau karakter tokoh dalam teks.", "question": "Sifat tokoh Ibu berdasarkan perlakuan dan nasihatnya kepada Nadira adalah ....", "options": ["A. bijaksana dan menghargai keunikan bakat anaknya", "B. suka membandingkan Nadira dengan sepupunya", "C. memaksa Nadira agar menjadi atlet renang nasional", "D. tidak peduli terhadap kegiatan belajar Nadira"], "answer": 0, "explanation": "Ibu menenangkan Nadira dan menegaskan bahwa setiap anak memiliki bakat berbeda sehingga tidak perlu meniru orang lain."}, {"no": 33, "stimulus": "S11", "type": "kategori", "kompetensi": "Evaluasi dan Apresiasi", "indikator": "Menentukan respons emosional dari peristiwa/konflik dalam teks.", "question": "Melani membaca cerita \"Bukan Sekadar Juara Lomba\". Melani juga sering dibanding-bandingkan dengan kakaknya yang pandai berhitung, padahal Melani berbakat melukis.\nApa kemungkinan perasaan Melani saat membaca bagian ketika Tante Lina membandingkan Nadira dengan Keisha?\nKlik pada pilihan Setuju atau Tidak Setuju untuk setiap pernyataan!", "colLabels": ["Setuju", "Tidak Setuju"], "rows": [{"text": "Simpati dan sedih, karena ia pernah merasakan tertekannya dibanding-bandingkan dengan orang lain.", "answer": 0}, {"text": "Senang, karena ia menganggap semua anak wajib menguasai cabang olahraga yang sama.", "answer": 1}, {"text": "Tersentuh oleh nasihat Ibu Nadira yang meyakinkan bahwa setiap anak istimewa dengan bakatnya sendiri.", "answer": 0}], "explanation": "Sebagai pembaca dengan pengalaman serupa, Melani tentu bersimpati pada kesedihan Nadira dan tersentuh oleh dukungan bijaksana dari Ibu Nadira."}, {"no": 34, "stimulus": null, "type": "pg", "kompetensi": "Pemahaman Tekstual", "indikator": "Menentukan penggunaan ejaan dan huruf kapital sesuai EYD V.", "question": "Perhatikan kalimat-kalimat berikut!\n(1) Rombongan studi wisata MI Raudhatul Huda menyeberangi Selat Sunda pada hari Minggu.\n(2) Paman membeli Jeruk Bali dan Pisang Ambon di pasar buah.\n(3) Sungai Bengawan Solo mengalir melintasi Provinsi Jawa Tengah dan Jawa Timur.\n(4) Setiap bulan agustus, warga mengadakan lomba kebersihan antar-RT.\n\nPenggunaan huruf kapital yang tepat sesuai kaidah EYD V terdapat pada kalimat nomor ....", "options": ["A. (1) dan (2)", "B. (1) dan (3)", "C. (2) dan (4)", "D. (3) dan (4)"], "answer": 1, "explanation": "Kalimat (1) benar ('Selat Sunda' nama geografi, 'Minggu' nama hari); kalimat (3) benar ('Sungai Bengawan Solo', 'Provinsi Jawa Tengah', 'Jawa Timur'). Pada (2) 'jeruk bali' dan 'pisang ambon' bukan nama geografi sehingga ditulis huruf kecil; pada (4) 'Agustus' harus kapital."}, {"no": 35, "stimulus": null, "type": "mcma", "kompetensi": "Pemahaman Tekstual", "indikator": "Mengidentifikasi kata baku sesuai KBBI.", "question": "Cermatilah kalimat berikut:\n\"Para atlit sedang berlatih secara sistematis untuk menghadapi kompetisi tingkat nasional yang jadwalnya sudah ditetapkan.\"\n\nManakah kata-kata yang sudah ditulis secara BAKU sesuai KBBI?\n(Pilih lebih dari satu jawaban yang benar!)", "options": ["atlit", "sistematis", "jadwalnya"], "answer": [1, 2], "explanation": "Kata baku dalam KBBI adalah 'sistematis' dan 'jadwal'. Adapun bentuk tidak baku 'atlit' seharusnya ditulis 'atlet'."}, {"no": 36, "stimulus": null, "type": "pg", "kompetensi": "Pemahaman Inferensial", "indikator": "Menentukan kalimat efektif.", "question": "Perhatikan kalimat tidak efektif berikut:\n\"Para siswa-siswi kelas VI sedang mendiskusikan tentang rencana kegiatan bakti sosial.\"\n\nPerbaikan kalimat tersebut agar menjadi kalimat efektif adalah ....", "options": ["A. Para siswa kelas VI sedang mendiskusikan rencana kegiatan bakti sosial.", "B. Para siswa-siswi kelas VI sedang mendiskusikan rencana kegiatan bakti sosial.", "C. Semua para siswa kelas VI sedang berdiskusi tentang rencana kegiatan bakti sosial.", "D. Siswa-siswi sekalian kelas VI sedang mendiskusikan tentang rencana kegiatan bakti sosial."], "answer": 0, "explanation": "Kata 'para' sudah bermakna jamak sehingga tidak perlu diikuti kata ulang 'siswa-siswi'. Selain itu, verba transitif 'mendiskusikan' langsung diikuti objek tanpa preposisi 'tentang'."}, {"no": 37, "stimulus": null, "type": "pg", "kompetensi": "Pemahaman Tekstual", "indikator": "Menyusun urutan petunjuk penggunaan alat secara logis.", "question": "Cermatilah petunjuk penggunaan alat pemadam api ringan (APAR) yang acak berikut!\n(1) Arahkan selang penyemprot ke pangkal titik api.\n(2) Tarik pin pengaman yang terdapat pada tuas tabung APAR.\n(3) Sapukan semprotan dari sisi ke sisi hingga api padam sepenuhnya.\n(4) Tekan tuas pegangan tabung untuk mengeluarkan isi pemadam.\n\nUrutan petunjuk penggunaan APAR yang tepat adalah ....", "options": ["A. (2) – (1) – (4) – (3)", "B. (2) – (4) – (1) – (3)", "C. (1) – (2) – (4) – (3)", "D. (4) – (2) – (1) – (3)"], "answer": 0, "explanation": "Prosedur standar PASS pada APAR: Pull (tarik pin: 2) → Aim (arahkan ke pangkal api: 1) → Squeeze (tekan tuas: 4) → Sweep (sapukan merata: 3)."}, {"no": 38, "stimulus": null, "type": "pg", "kompetensi": "Pemahaman Inferensial", "indikator": "Menentukan majas dalam kalimat sastra.", "question": "Bacalah kutipan puisi berikut!\n\"Pucuk-pucuk bambu menari gemulai\nMenyapa embun yang turun perlahan\nMenyambut mentari dari balik bukit\"\n\nMajas yang dominan digunakan dalam kutipan puisi tersebut adalah ....", "options": ["A. litotes", "B. personifikasi", "C. hiperbola", "D. metafora"], "answer": 1, "explanation": "Majas personifikasi memberikan sifat atau perilaku manusia ('menari gemulai', 'menyapa', 'menyambut') kepada benda mati atau tumbuhan ('pucuk-pucuk bambu', 'embun', 'mentari')."}, {"no": 39, "stimulus": null, "type": "kategori", "kompetensi": "Evaluasi dan Apresiasi", "indikator": "Menilai ketepatan penggunaan tanda baca sesuai kaidah EYD V.", "question": "Perhatikan penulisan tanda baca pada kalimat-kalimat berikut!\nTentukan Benar atau Salah untuk setiap kalimat berdasarkan kaidah EYD V!", "colLabels": ["Benar", "Salah"], "rows": [{"text": "Ibu membeli bahan kue: tepung terigu, gula pasir, mentega, dan telur.", "answer": 0}, {"text": "\"Di mana letak ruang perpustakaan madrasah ini!\" tanya siswa baru itu.", "answer": 1}, {"text": "Meskipun hujan turun rintik-rintik, pertandingan sepak bola tetap dilanjutkan.", "answer": 0}], "explanation": "Kalimat 1 benar menggunakan titik dua sebelum pemerincian; kalimat 3 benar menggunakan tanda koma setelah anak kalimat yang mendahului induk kalimat. Kalimat 2 salah karena kalimat tanya seharusnya diakhiri tanda tanya (?), bukan tanda seru (!)."}, {"no": 40, "stimulus": null, "type": "pg", "kompetensi": "Evaluasi dan Apresiasi", "indikator": "Menentukan penulisan judul karangan yang sesuai kaidah EYD V.", "question": "Seorang siswa menulis judul laporan pengamatan sebagai berikut:\n\"peran hutan bakau dalam mencegah abrasi di pesisir pantai\"\n\nPenulisan judul laporan tersebut yang paling tepat sesuai EYD V adalah ....", "options": ["A. Peran Hutan Bakau Dalam Mencegah Abrasi Di Pesisir Pantai", "B. Peran Hutan Bakau dalam Mencegah Abrasi di Pesisir Pantai", "C. Peran hutan bakau dalam mencegah abrasi di pesisir pantai", "D. Peran Hutan Bakau dalam mencegah abrasi di Pesisir Pantai"], "answer": 1, "explanation": "Sesuai EYD V, huruf pertama setiap kata pada judul ditulis kapital, kecuali kata tugas (seperti 'dalam' dan 'di') yang tidak terletak pada posisi awal judul."}];
+
+let currentIdx = 0;
+let userAnswers = new Array(QUESTIONS.length).fill(null);
+let doubtFlags = new Array(QUESTIONS.length).fill(false);
+let totalSeconds = 60 * 60;
+let timerInterval = null;
+let examFinished = false;
+
+function formatTime(sec) {
+  const m = Math.floor(sec / 60);
+  const s = sec % 60;
+  return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+}
+
+function startExam() {
+  const nameVal = document.getElementById('studentName').value.trim() || 'Peserta Simulasi TKA';
+  const classVal = document.getElementById('studentClass').value.trim();
+  document.getElementById('studentDisplay').textContent = classVal
+    ? `${nameVal} (${classVal}) • TKA Bahasa Indonesia 2026`
+    : `${nameVal} • TKA Bahasa Indonesia 2026`;
+
+  document.getElementById('startScreen').classList.add('hidden');
+  document.getElementById('examScreen').classList.remove('hidden');
+
+  buildNumberGrid();
+  renderQuestion(0);
+  startTimer();
+}
+
+function startTimer() {
+  timerInterval = setInterval(() => {
+    if (totalSeconds <= 0) {
+      clearInterval(timerInterval);
+      alert('Waktu 60 menit telah habis! Jawaban akan dikumpulkan otomatis.');
+      submitExam();
+      return;
+    }
+    totalSeconds--;
+    document.getElementById('timerText').textContent = formatTime(totalSeconds);
+    const box = document.getElementById('timerBox');
+    if (totalSeconds <= 300 && totalSeconds > 60) box.classList.add('warning');
+    else if (totalSeconds <= 60) { box.classList.remove('warning'); box.classList.add('danger'); }
+  }, 1000);
+}
+
+function isAnswered(idx) {
+  const q = QUESTIONS[idx];
+  const ans = userAnswers[idx];
+  if (ans === null) return false;
+  if (q.type === 'pg') return ans !== null;
+  if (q.type === 'mcma') return Array.isArray(ans) && ans.length > 0;
+  if (q.type === 'kategori') return Array.isArray(ans) && ans.every(v => v !== null);
+  return false;
+}
+
+function buildNumberGrid() {
+  const grid = document.getElementById('numGrid');
+  grid.innerHTML = '';
+  QUESTIONS.forEach((q, idx) => {
+    const btn = document.createElement('button');
+    btn.className = 'num-btn';
+    btn.textContent = q.no;
+    btn.id = 'nav-num-' + idx;
+    btn.onclick = () => renderQuestion(idx);
+    grid.appendChild(btn);
+  });
+}
+
+function updateNumberGrid() {
+  let answered = 0;
+  QUESTIONS.forEach((q, idx) => {
+    const btn = document.getElementById('nav-num-' + idx);
+    btn.className = 'num-btn';
+    if (isAnswered(idx)) {
+      answered++;
+      btn.classList.add('answered');
+    }
+    if (doubtFlags[idx]) btn.classList.add('doubt');
+    if (idx === currentIdx) btn.classList.add('active');
+  });
+  document.getElementById('answeredCount').textContent = `Terjawab: ${answered} / ${QUESTIONS.length}`;
+}
+
+function renderQuestion(idx) {
+  currentIdx = idx;
+  const q = QUESTIONS[idx];
+  document.getElementById('qTitle').textContent = `Soal Nomor ${q.no} dari ${QUESTIONS.length}`;
+
+  const typeMap = {
+    pg: 'Pilihan Ganda',
+    mcma: 'Pilihan Ganda Kompleks - MCMA',
+    kategori: 'Pilihan Ganda Kompleks - Kategori'
+  };
+  document.getElementById('qTypeBadge').textContent = typeMap[q.type];
+  document.getElementById('qMetaBar').innerHTML = `<strong>Kompetensi:</strong> ${q.kompetensi} &nbsp;|&nbsp; <strong>Indikator:</strong> ${q.indikator}`;
+
+  const stimBox = document.getElementById('stimulusBox');
+  const stimTitle = document.getElementById('stimulusTitle');
+  const stimSvg = document.getElementById('stimulusSvg');
+  const stimText = document.getElementById('stimulusText');
+
+  if (q.stimulus && STIMULI[q.stimulus]) {
+    const st = STIMULI[q.stimulus];
+    stimBox.classList.remove('hidden');
+    stimTitle.textContent = st.title;
+    stimText.textContent = st.text;
+    if (st.svg) {
+      stimSvg.classList.remove('hidden');
+      stimSvg.innerHTML = st.svg;
+    } else {
+      stimSvg.classList.add('hidden');
+      stimSvg.innerHTML = '';
+    }
+  } else {
+    stimBox.classList.add('hidden');
+  }
+
+  document.getElementById('qText').textContent = q.question;
+
+  const hintEl = document.getElementById('qHint');
+  const area = document.getElementById('answerArea');
+  area.innerHTML = '';
+
+  if (q.type === 'pg') {
+    hintEl.textContent = 'Klik pada satu pilihan jawaban yang paling tepat!';
+    const list = document.createElement('div');
+    list.className = 'options-list';
+    q.options.forEach((opt, optIdx) => {
+      const isObj = typeof opt === 'object';
+      const label = document.createElement('label');
+      label.className = 'option-item' + (userAnswers[idx] === optIdx ? ' selected' : '');
+      const radio = document.createElement('input');
+      radio.type = 'radio';
+      radio.name = 'pg_opt';
+      radio.checked = userAnswers[idx] === optIdx;
+      radio.onchange = () => {
+        userAnswers[idx] = optIdx;
+        renderQuestion(idx);
+      };
+      const contentDiv = document.createElement('div');
+      contentDiv.className = 'opt-content';
+      const txt = document.createElement('div');
+      txt.textContent = isObj ? opt.text : opt;
+      contentDiv.appendChild(txt);
+      if (isObj && opt.svg) {
+        const svgDiv = document.createElement('div');
+        svgDiv.className = 'opt-svg-wrap';
+        svgDiv.innerHTML = opt.svg;
+        contentDiv.appendChild(svgDiv);
+      }
+      label.appendChild(radio);
+      label.appendChild(contentDiv);
+      list.appendChild(label);
+    });
+    area.appendChild(list);
+  } else if (q.type === 'mcma') {
+    hintEl.textContent = 'Klik pada setiap pilihan jawaban benar! Jawaban benar lebih dari satu.';
+    const currentArr = Array.isArray(userAnswers[idx]) ? userAnswers[idx] : [];
+    const list = document.createElement('div');
+    list.className = 'options-list';
+    q.options.forEach((optText, optIdx) => {
+      const checked = currentArr.includes(optIdx);
+      const label = document.createElement('label');
+      label.className = 'option-item' + (checked ? ' selected' : '');
+      const cb = document.createElement('input');
+      cb.type = 'checkbox';
+      cb.checked = checked;
+      cb.onchange = () => {
+        let nextArr = Array.isArray(userAnswers[idx]) ? [...userAnswers[idx]] : [];
+        if (cb.checked) {
+          if (!nextArr.includes(optIdx)) nextArr.push(optIdx);
+        } else {
+          nextArr = nextArr.filter(v => v !== optIdx);
+        }
+        nextArr.sort((a, b) => a - b);
+        userAnswers[idx] = nextArr.length ? nextArr : null;
+        renderQuestion(idx);
+      };
+      const span = document.createElement('span');
+      span.textContent = optText;
+      label.appendChild(cb);
+      label.appendChild(span);
+      list.appendChild(label);
+    });
+    area.appendChild(list);
+  } else if (q.type === 'kategori') {
+    hintEl.textContent = `Klik pada pilihan ${q.colLabels[0]} atau ${q.colLabels[1]} untuk setiap pernyataan!`;
+    if (!Array.isArray(userAnswers[idx])) {
+      userAnswers[idx] = new Array(q.rows.length).fill(null);
+    }
+    const table = document.createElement('table');
+    table.className = 'cat-table';
+    table.innerHTML = `
+      <thead>
+        <tr>
+          <th>Pernyataan</th>
+          <th>${q.colLabels[0]}</th>
+          <th>${q.colLabels[1]}</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    `;
+    const tbody = table.querySelector('tbody');
+    q.rows.forEach((rowObj, rIdx) => {
+      const tr = document.createElement('tr');
+      const tdText = document.createElement('td');
+      tdText.textContent = rowObj.text;
+      tr.appendChild(tdText);
+
+      [0, 1].forEach(cIdx => {
+        const tdRadio = document.createElement('td');
+        tdRadio.className = 'radio-cell';
+        const radio = document.createElement('input');
+        radio.type = 'radio';
+        radio.name = `cat_${idx}_${rIdx}`;
+        radio.checked = userAnswers[idx][rIdx] === cIdx;
+        radio.onchange = () => {
+          userAnswers[idx][rIdx] = cIdx;
+          updateNumberGrid();
+        };
+        tdRadio.onclick = (e) => {
+          if (e.target !== radio) {
+            radio.checked = true;
+            userAnswers[idx][rIdx] = cIdx;
+            updateNumberGrid();
+          }
+        };
+        tdRadio.appendChild(radio);
+        tr.appendChild(tdRadio);
+      });
+      tbody.appendChild(tr);
+    });
+    area.appendChild(table);
+  }
+
+  document.getElementById('prevBtn').disabled = idx === 0;
+  document.getElementById('nextBtn').disabled = idx === QUESTIONS.length - 1;
+  document.getElementById('doubtBtn').textContent = doubtFlags[idx] ? '🚩 Hapus Ragu-ragu' : '🚩 Ragu-ragu';
+  updateNumberGrid();
+}
+
+function toggleDoubt() {
+  doubtFlags[currentIdx] = !doubtFlags[currentIdx];
+  renderQuestion(currentIdx);
+}
+
+function prevQuestion() { if (currentIdx > 0) renderQuestion(currentIdx - 1); }
+function nextQuestion() { if (currentIdx < QUESTIONS.length - 1) renderQuestion(currentIdx + 1); }
+
+function checkCorrect(idx) {
+  const q = QUESTIONS[idx];
+  const ans = userAnswers[idx];
+  if (!isAnswered(idx)) return false;
+  if (q.type === 'pg') return ans === q.answer;
+  if (q.type === 'mcma') {
+    return ans.length === q.answer.length && ans.every((val, i) => val === q.answer[i]);
+  }
+  if (q.type === 'kategori') {
+    return q.rows.every((r, rIdx) => ans[rIdx] === r.answer);
+  }
+  return false;
+}
+
+function confirmSubmit() {
+  let unanswered = 0;
+  QUESTIONS.forEach((_, idx) => { if (!isAnswered(idx)) unanswered++; });
+  const msg = unanswered > 0
+    ? `Masih ada ${unanswered} soal yang belum lengkap dijawab. Yakin ingin menyelesaikan ujian sekarang?`
+    : 'Semua 40 soal sudah dijawab. Yakin ingin mengumpulkan dan melihat skor?';
+  if (confirm(msg)) submitExam();
+}
+
+function submitExam() {
+  if (examFinished) return;
+  examFinished = true;
+  clearInterval(timerInterval);
+
+  let correct = 0, wrong = 0, empty = 0;
+  QUESTIONS.forEach((q, idx) => {
+    if (!isAnswered(idx)) empty++;
+    else if (checkCorrect(idx)) correct++;
+    else wrong++;
+  });
+
+  const score = correct * 2.5;
+  const formattedScore = Number.isInteger(score) ? score : score.toFixed(1);
+
+  let predicate = '';
+  if (score >= 90) predicate = 'Kategori Capaian: Sangat Mahir / Istimewa 🌟';
+  else if (score >= 75) predicate = 'Kategori Capaian: Mahir / Baik 👍';
+  else if (score >= 60) predicate = 'Kategori Capaian: Cukup / Berkembang 📘';
+  else predicate = 'Kategori Capaian: Perlu Pendalaman Materi 💪';
+
+  const usedSec = (60 * 60) - totalSeconds;
+  const usedMin = Math.floor(usedSec / 60);
+  const remSec = usedSec % 60;
+
+  document.getElementById('resStudentInfo').textContent = document.getElementById('studentDisplay').textContent;
+  document.getElementById('finalScore').textContent = formattedScore;
+  document.getElementById('gradeLabel').textContent = predicate;
+  document.getElementById('timeUsedText').textContent = `Waktu pengerjaan: ${usedMin} menit ${remSec} detik`;
+  document.getElementById('statCorrect').textContent = correct;
+  document.getElementById('statWrong').textContent = wrong;
+  document.getElementById('statEmpty').textContent = empty;
+
+  const revContainer = document.getElementById('reviewContainer');
+  revContainer.innerHTML = '';
+
+  QUESTIONS.forEach((q, idx) => {
+    const answered = isAnswered(idx);
+    const isCorrect = checkCorrect(idx);
+    const div = document.createElement('div');
+    div.className = 'review-item ' + (isCorrect ? 'correct' : 'wrong');
+
+    let userSummary = '';
+    let keySummary = '';
+
+    if (q.type === 'pg') {
+      const uOpt = answered ? q.options[userAnswers[idx]] : null;
+      const kOpt = q.options[q.answer];
+      userSummary = answered ? (typeof uOpt === 'object' ? uOpt.text : uOpt) : 'Tidak dijawab';
+      keySummary = typeof kOpt === 'object' ? kOpt.text : kOpt;
+    } else if (q.type === 'mcma') {
+      userSummary = answered ? userAnswers[idx].map(i => q.options[i]).join(' | ') : 'Tidak dijawab';
+      keySummary = q.answer.map(i => q.options[i]).join(' | ');
+    } else if (q.type === 'kategori') {
+      const uArr = Array.isArray(userAnswers[idx]) ? userAnswers[idx] : [];
+      userSummary = q.rows.map((r, rIdx) => `${rIdx+1}. ${uArr[rIdx] !== null && uArr[rIdx] !== undefined ? q.colLabels[uArr[rIdx]] : 'Kosong'}`).join(' • ');
+      keySummary = q.rows.map((r, rIdx) => `${rIdx+1}. ${q.colLabels[r.answer]}`).join(' • ');
+    }
+
+    div.innerHTML = `
+      <span class="tag-status ${isCorrect ? 'tag-correct' : 'tag-wrong'}">
+        Soal #${q.no} (${q.kompetensi}) • ${isCorrect ? 'BENAR (+2,5)' : (!answered ? 'TIDAK LENGKAP / KOSONG (0)' : 'SALAH (0)')}
+      </span>
+      <p style="font-weight:700; margin-bottom:6px; white-space:pre-line;">${q.question}</p>
+      <p style="font-size:0.88rem;">Jawaban Kamu: <strong>${userSummary}</strong></p>
+      <p style="font-size:0.88rem; color:var(--emerald);">Kunci Jawaban: <strong>${keySummary}</strong></p>
+      <div class="explanation-box"><strong>Pembahasan:</strong> ${q.explanation}</div>
+    `;
+    revContainer.appendChild(div);
+  });
+
+  document.getElementById('examScreen').classList.add('hidden');
+  document.getElementById('resultScreen').classList.remove('hidden');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function restartExam() {
+  currentIdx = 0;
+  userAnswers = new Array(QUESTIONS.length).fill(null);
+  doubtFlags = new Array(QUESTIONS.length).fill(false);
+  totalSeconds = 60 * 60;
+  examFinished = false;
+  document.getElementById('timerText').textContent = '60:00';
+  document.getElementById('timerBox').className = 'timer-box';
+  document.getElementById('resultScreen').classList.add('hidden');
+  document.getElementById('startScreen').classList.remove('hidden');
+}
+</script>
+</body>
+</html>
