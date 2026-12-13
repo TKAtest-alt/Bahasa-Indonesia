@@ -82,7 +82,6 @@
     margin-bottom: 18px;
   }
 
-  /* Start Screen Grid (Form + Leaderboard) */
   .start-grid {
     display: grid;
     grid-template-columns: 1fr 1.15fr;
@@ -126,7 +125,6 @@
   }
   .form-group input:focus { outline: none; border-color: var(--primary-light); box-shadow: 0 0 0 3px rgba(59,130,246,0.18); }
 
-  /* Leaderboard Table */
   .section-title {
     font-size: 1.06rem;
     font-weight: 700;
@@ -185,7 +183,6 @@
     border: 1px solid var(--primary-border);
   }
 
-  /* Exam Grid */
   .exam-grid {
     display: grid; grid-template-columns: 1fr 295px; gap: 18px; align-items: start;
   }
@@ -233,7 +230,6 @@
     font-size: 0.84rem; font-weight: 600; color: var(--primary); margin-bottom: 10px;
   }
 
-  /* PG & MCMA Options */
   .options-list { display: flex; flex-direction: column; gap: 10px; }
   .option-item {
     display: flex; align-items: flex-start; gap: 12px;
@@ -246,7 +242,6 @@
   .opt-content { flex: 1; min-width: 0; }
   .opt-svg-wrap { margin-top: 6px; }
 
-  /* Kategori Table (Benar/Salah, Sesuai/Tidak Sesuai) */
   .cat-table {
     width: 100%; border-collapse: collapse; margin-top: 6px; font-size: 0.92rem;
   }
@@ -284,7 +279,6 @@
   .btn-success { background: var(--emerald); color: #fff; width: 100%; margin-top: 14px; font-size: 0.96rem; padding: 12px; }
   .btn-success:hover { background: #14532d; }
 
-  /* Sidebar */
   .sidebar h3 { font-size: 0.96rem; margin-bottom: 8px; color: var(--primary-dark); }
   .legend {
     display: flex; gap: 10px; flex-wrap: wrap; font-size: 0.75rem;
@@ -301,7 +295,6 @@
   .num-btn.doubt { background: #f59e0b; color: #fff; border-color: #d97706; }
   .num-btn.active { outline: 2.5px solid #0f172a; outline-offset: 1px; }
 
-  /* Result Screen */
   .score-banner {
     text-align: center; padding: 26px 18px;
     background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
@@ -368,7 +361,6 @@
 </header>
 
 <div class="container">
-  <!-- HALAMAN MULAI & DAFTAR SKOR -->
   <div class="start-grid" id="startScreen">
     <div class="card">
       <div class="header-banner">
@@ -396,7 +388,7 @@
         <input type="text" id="studentName" placeholder="Masukkan nama lengkap..." autocomplete="off" />
       </div>
 
-      <button class="btn btn-primary" style="width:100%; padding:13px; font-size:1rem; margin-top:4px;" onclick="startExam()">
+      <button type="button" class="btn btn-primary" style="width:100%; padding:13px; font-size:1rem; margin-top:4px;" onclick="startExam()">
         Mulai Mengerjakan Simulasi
       </button>
     </div>
@@ -404,7 +396,7 @@
     <div class="card">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
         <h3 class="section-title">🏆 Daftar Skor &amp; Peringkat Siswa</h3>
-        <button class="btn btn-secondary" style="padding:6px 12px; font-size:0.8rem;" onclick="loadLeaderboard('leaderboardBody')">↻ Segarkan</button>
+        <button type="button" class="btn btn-secondary" style="padding:6px 12px; font-size:0.8rem;" onclick="loadLeaderboard('leaderboardBody')">↻ Segarkan</button>
       </div>
       <div class="table-wrap">
         <table class="score-table">
@@ -425,7 +417,6 @@
     </div>
   </div>
 
-  <!-- HALAMAN UJIAN -->
   <div class="exam-grid hidden" id="examScreen">
     <div class="card">
       <div class="q-header">
@@ -449,9 +440,9 @@
       <div id="answerArea"></div>
 
       <div class="nav-controls">
-        <button class="btn btn-secondary" id="prevBtn" onclick="prevQuestion()">← Sebelumnya</button>
-        <button class="btn btn-warning" id="doubtBtn" onclick="toggleDoubt()">🚩 Ragu-ragu</button>
-        <button class="btn btn-primary" id="nextBtn" onclick="nextQuestion()">Selanjutnya →</button>
+        <button type="button" class="btn btn-secondary" id="prevBtn" onclick="prevQuestion()">← Sebelumnya</button>
+        <button type="button" class="btn btn-warning" id="doubtBtn" onclick="toggleDoubt()">🚩 Ragu-ragu</button>
+        <button type="button" class="btn btn-primary" id="nextBtn" onclick="nextQuestion()">Selanjutnya →</button>
       </div>
     </div>
 
@@ -463,11 +454,10 @@
         <span><i class="dot" style="background:#fff; border:1px solid #cbd5e1"></i> Kosong</span>
       </div>
       <div class="num-grid" id="numGrid"></div>
-      <button class="btn btn-success" onclick="confirmSubmit()">Selesai &amp; Lihat Skor</button>
+      <button type="button" class="btn btn-success" onclick="confirmSubmit()">Selesai &amp; Lihat Skor</button>
     </div>
   </div>
 
-  <!-- HALAMAN HASIL -->
   <div class="hidden" id="resultScreen">
     <div class="card">
       <div class="score-banner">
@@ -489,8 +479,8 @@
         <div id="saveStatus" class="save-status">Menyimpan nilai ke database Google Sheets...</div>
 
         <div style="margin-top:16px; display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
-          <button class="btn btn-primary" onclick="restartExam()">Kembali ke Halaman Awal</button>
-          <button class="btn btn-secondary" onclick="window.print()">Cetak / Simpan PDF</button>
+          <button type="button" class="btn btn-primary" onclick="restartExam()">Kembali ke Halaman Awal</button>
+          <button type="button" class="btn btn-secondary" onclick="window.print()">Cetak / Simpan PDF</button>
         </div>
       </div>
 
@@ -534,13 +524,11 @@ const STIMULI = {
       <path d="M77 88 Q89 72 101 88 Q89 104 77 88 Z" fill="#fef3c7"/>
       <text x="89" y="126" font-size="11.5" font-weight="bold" fill="#78350f" text-anchor="middle">Motif Khas</text>
       <text x="89" y="143" font-size="10.5" fill="#92400e" text-anchor="middle">Tirto Tejo &amp; Truntum</text>
-
       <rect x="175" y="52" width="130" height="110" rx="8" fill="#ecfdf5" stroke="#15803d" stroke-width="1.5"/>
       <rect x="218" y="72" width="44" height="32" rx="4" fill="#16a34a"/>
       <text x="240" y="92" font-size="10" font-weight="bold" fill="#ffffff" text-anchor="middle">KUNO</text>
       <text x="240" y="126" font-size="11.5" font-weight="bold" fill="#14532d" text-anchor="middle">Arsitektur</text>
       <text x="240" y="143" font-size="10.5" fill="#166534" text-anchor="middle">Tembok Tinggi &amp; Jawa-Eropa</text>
-
       <rect x="326" y="52" width="130" height="110" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
       <circle cx="391" cy="88" r="20" fill="#2563eb"/>
       <text x="391" y="92" font-size="10" font-weight="bold" fill="#ffffff" text-anchor="middle">BELAJAR</text>
@@ -558,17 +546,13 @@ const STIMULI = {
       <text x="82" y="92" font-size="10.5" fill="#431407" text-anchor="middle">Dikupas, dicuci,</text>
       <text x="82" y="108" font-size="10.5" fill="#431407" text-anchor="middle">lalu dijemur hingga</text>
       <text x="82" y="124" font-size="10.5" fill="#431407" text-anchor="middle">kering (Gaplek)</text>
-
       <text x="162" y="102" font-size="18" font-weight="bold" fill="#ea580c" text-anchor="middle">→</text>
-
       <rect x="178" y="45" width="125" height="105" rx="8" fill="#ffffff" stroke="#ea580c" stroke-width="1.5"/>
       <text x="240" y="70" font-size="11.5" font-weight="bold" fill="#c2410c" text-anchor="middle">2. Penepungan</text>
       <text x="240" y="92" font-size="10.5" fill="#431407" text-anchor="middle">Gaplek ditumbuk</text>
       <text x="240" y="108" font-size="10.5" fill="#431407" text-anchor="middle">halus dan diayak</text>
       <text x="240" y="124" font-size="10.5" fill="#431407" text-anchor="middle">menjadi tepung</text>
-
       <text x="320" y="102" font-size="18" font-weight="bold" fill="#ea580c" text-anchor="middle">→</text>
-
       <rect x="336" y="45" width="125" height="105" rx="8" fill="#ffffff" stroke="#15803d" stroke-width="1.5"/>
       <text x="398" y="70" font-size="11.5" font-weight="bold" fill="#15803d" text-anchor="middle">3. Tiwul Modern</text>
       <text x="398" y="92" font-size="10.5" fill="#14532d" text-anchor="middle">Dikemas higienis,</text>
@@ -617,12 +601,10 @@ const STIMULI = {
       <text x="86" y="73" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Yushi</text>
       <text x="86" y="110" font-size="11" font-weight="bold" fill="#1e3a8a" text-anchor="middle">Tim Cerita</text>
       <text x="86" y="128" font-size="10" fill="#475569" text-anchor="middle">Menyusun Naskah</text>
-
       <rect x="174" y="22" width="132" height="130" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="1.5"/>
       <polygon points="240,45 264,88 216,88" fill="#22c55e"/>
       <text x="240" y="110" font-size="11" font-weight="bold" fill="#14532d" text-anchor="middle">Tim Gambar</text>
       <text x="240" y="128" font-size="10" fill="#475569" text-anchor="middle">Ilustrasi &amp; Sampul</text>
-
       <rect x="328" y="22" width="132" height="130" rx="8" fill="#ffffff" stroke="#d97706" stroke-width="1.5"/>
       <rect x="372" y="48" width="44" height="38" rx="6" fill="#f59e0b"/>
       <text x="394" y="110" font-size="11" font-weight="bold" fill="#92400e" text-anchor="middle">Tim Tata Letak</text>
@@ -640,7 +622,6 @@ const STIMULI = {
       <circle cx="98" cy="122" r="8" fill="#eab308"/>
       <circle cx="132" cy="122" r="8" fill="#ef4444"/>
       <text x="115" y="168" font-size="11" font-weight="bold" fill="#14532d" text-anchor="middle">Gunungan Hasil Bumi</text>
-
       <rect x="225" y="88" width="215" height="58" rx="8" fill="#92400e"/>
       <circle cx="265" cy="86" r="14" fill="#facc15" stroke="#713f12" stroke-width="2"/>
       <circle cx="305" cy="86" r="14" fill="#facc15" stroke="#713f12" stroke-width="2"/>
@@ -677,16 +658,14 @@ const STIMULI = {
       <text x="121" y="80" font-size="11" fill="#1e293b" text-anchor="middle">Sepatu Lari Impor</text>
       <text x="121" y="102" font-size="13" font-weight="bold" fill="#dc2626" text-anchor="middle">Rp 850.000</text>
       <text x="121" y="122" font-size="10" fill="#64748b" text-anchor="middle">(Melebihi anggaran keluarga)</text>
-
       <text x="240" y="88" font-size="20" font-weight="bold" fill="#15803d" text-anchor="middle">→</text>
-
       <rect x="261" y="22" width="195" height="120" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="1.5"/>
       <text x="358" y="54" font-size="12" font-weight="bold" fill="#15803d" text-anchor="middle">Pilihan Bijak Tobio</text>
       <text x="358" y="80" font-size="11" fill="#1e293b" text-anchor="middle">Sepatu Lari Lokal Berkualitas</text>
       <text x="358" y="102" font-size="13" font-weight="bold" fill="#15803d" text-anchor="middle">Rp 250.000</text>
       <text x="358" y="122" font-size="10" fill="#166534" text-anchor="middle">(Nyaman &amp; sisa uang ditabung)</text>
     </svg>`,
-    "text": "\"Pokoknya Tobio mau sepatu lari merek luar negeri seperti punya Kak Joshua sebelum lomba lari antarsekolah bulan depan!\" pinta Tobio dengan nada mendesak.\nIbu menarik napas pelan. \"Maaf, Nak. Bulan ini Ayah harus melunasi biaya perbaikan atap rumah yang bocor. Uang tabungan kita belum cukup untuk membeli sepatu semahal itu.\"\nTobio sempat cemberut dan masuk ke kamarnya. Namun, saat melihat Ayah pulang sore hari dengan pakaian basah kehujanan setelah bekerja sebagai pengantar paket, hati Tobio tersentuh. Ia menyadari betapa keras kerja orang tuanya demi mencukupi kebutuhan keluarga.\n\nMalam harinya, Tobio menemui Ayah dan Ibu di ruang tengah. \"Maafkan Tobio ya, Yah, Bu. Sepatu lari Tobio yang lama sebenarnya masih layak pakai kalau solnya dijahit ulang. Kalaupun perlu ganti, Tobio pilih sepatu buatan dalam negeri saja yang harganya terjangkau.\" Ayah tersenyum bangga dan memeluk Tobio erat."
+    "text": "\"Pokoknya Tobio mau sepatu lari merek luar negeri seperti punya Kak Joshua sebelum lomba lari antarsekolah bulan depan!\" pinta Tobio dengan nada mendesak.\nIbu menarik napas pelan. \"Maaf, Nak. Bulan ini Ayah harus melunasi biaya perbaikan atap rumah yang bocor. Uang tabungan kita belum cukup untuk membeli sepatu semahal itu.\"\nTobio sempat cemberut dan masuk ke kamarnya. Namun, saat melihat Ayah pulang sore hari dengan pakaian basah kehujanan setelah bekerja sebagai pengantar paket, hati Tobio tersentuh. Ia menyadari betapa keras kerja orang tuanya demi mencukupi kebutuhan keluarga.\n\nMalam harinya, Tobio menemui Ayah dan Ibu di ruang tengah. \"Maafkan Tobio ya, Yah, Bu. Sepatu lari Tobio yang lama sebenarnya masih layak pakai kalau solnya dijahit ulang. Kalaupun perlu ganti, Tobio pilih sepatu buatan dalam negeri saja yang harganya terjangkau.\" Ayah tersentum bangga dan memeluk Tobio erat."
   },
   "S9": {
     "title": "Jangan Menunda Pekerjaan Seperti Tobio",
@@ -696,9 +675,7 @@ const STIMULI = {
       <text x="121" y="76" font-size="11" fill="#1e293b" text-anchor="middle">• Menunda tugas hingga malam</text>
       <text x="121" y="96" font-size="11" fill="#1e293b" text-anchor="middle">• Sibuk bermain gim ponsel</text>
       <text x="121" y="116" font-size="11" fill="#dc2626" text-anchor="middle">• Tugas selesai terburu-buru</text>
-
       <text x="240" y="88" font-size="20" font-weight="bold" fill="#15803d" text-anchor="middle">→</text>
-
       <rect x="261" y="22" width="195" height="120" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="1.5"/>
       <text x="358" y="50" font-size="12" font-weight="bold" fill="#15803d" text-anchor="middle">Perubahan Sikap Tobio</text>
       <text x="358" y="76" font-size="11" fill="#1e293b" text-anchor="middle">• Mengerjakan PR sepulang sekolah</text>
@@ -717,13 +694,11 @@ const STIMULI = {
       <text x="90" y="100" font-size="12" font-weight="bold" fill="#15803d" text-anchor="middle">Bedengan</text>
       <text x="90" y="126" font-size="10.5" fill="#475569" text-anchor="middle">Mencangkul tanah</text>
       <text x="90" y="141" font-size="10.5" fill="#475569" text-anchor="middle">&amp; memberi kompos</text>
-
       <rect x="174" y="50" width="132" height="105" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="1.5"/>
       <text x="240" y="82" font-size="12" font-weight="bold" fill="#15803d" text-anchor="middle">Merawat</text>
       <text x="240" y="100" font-size="12" font-weight="bold" fill="#15803d" text-anchor="middle">Tanaman</text>
       <text x="240" y="126" font-size="10.5" fill="#475569" text-anchor="middle">Menyiram rutin &amp;</text>
       <text x="240" y="141" font-size="10.5" fill="#475569" text-anchor="middle">menyiangi gulma</text>
-
       <rect x="324" y="50" width="132" height="105" rx="8" fill="#ffffff" stroke="#14532d" stroke-width="1.5"/>
       <text x="390" y="82" font-size="12" font-weight="bold" fill="#14532d" text-anchor="middle">Memanen</text>
       <text x="390" y="100" font-size="12" font-weight="bold" fill="#14532d" text-anchor="middle">Hasil Kebun</text>
@@ -753,7 +728,7 @@ const QUESTIONS = [
     {"text": "A. Bagan 1 (Surakarta | Canting | Truntum)", "svg": "<svg viewBox=\"0 0 360 155\" width=\"100%\" style=\"max-width:340px;border-radius:8px;border:1px solid #cbd5e1;background:#f0fdf4\"><rect x=\"115\" y=\"10\" width=\"130\" height=\"26\" rx=\"5\" fill=\"#1e293b\"/><text x=\"180\" y=\"27\" font-size=\"11\" font-weight=\"bold\" fill=\"#ffffff\" text-anchor=\"middle\">KAMPUNG LAWEYAN</text><line x1=\"180\" y1=\"36\" x2=\"180\" y2=\"48\" stroke=\"#334155\" stroke-width=\"1.5\"/><line x1=\"65\" y1=\"48\" x2=\"295\" y2=\"48\" stroke=\"#334155\" stroke-width=\"1.5\"/><line x1=\"65\" y1=\"48\" x2=\"65\" y2=\"58\" stroke=\"#334155\" stroke-width=\"1.5\"/><line x1=\"180\" y1=\"48\" x2=\"180\" y2=\"58\" stroke=\"#334155\" stroke-width=\"1.5\"/><line x1=\"295\" y1=\"48\" x2=\"295\" y2=\"58\" stroke=\"#334155\" stroke-width=\"1.5\"/><rect x=\"15\" y=\"58\" width=\"100\" height=\"22\" rx=\"4\" fill=\"#f472b6\"/><text x=\"65\" y=\"73\" font-size=\"10\" font-weight=\"bold\" fill=\"#ffffff\" text-anchor=\"middle\">Lokasi</text><rect x=\"15\" y=\"80\" width=\"100\" height=\"62\" rx=\"4\" fill=\"#ffffff\" stroke=\"#e2e8f0\"/><text x=\"65\" y=\"114\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#0f172a\" text-anchor=\"middle\">Kota Surakarta</text><rect x=\"130\" y=\"58\" width=\"100\" height=\"22\" rx=\"4\" fill=\"#38bdf8\"/><text x=\"180\" y=\"73\" font-size=\"10\" font-weight=\"bold\" fill=\"#ffffff\" text-anchor=\"middle\">Motif Batik</text><rect x=\"130\" y=\"80\" width=\"100\" height=\"62\" rx=\"4\" fill=\"#ffffff\" stroke=\"#e2e8f0\"/><text x=\"180\" y=\"114\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#0f172a\" text-anchor=\"middle\">Canting</text><rect x=\"245\" y=\"58\" width=\"100\" height=\"22\" rx=\"4\" fill=\"#facc15\"/><text x=\"295\" y=\"73\" font-size=\"10\" font-weight=\"bold\" fill=\"#0f172a\" text-anchor=\"middle\">Teknik Membatik</text><rect x=\"245\" y=\"80\" width=\"100\" height=\"62\" rx=\"4\" fill=\"#ffffff\" stroke=\"#e2e8f0\"/><text x=\"295\" y=\"114\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#0f172a\" text-anchor=\"middle\">Truntum</text></svg>"},
     {"text": "B. Bagan 2 (Surakarta | Tirto Tejo | Batik Tulis)", "svg": "<svg viewBox=\"0 0 360 155\" width=\"100%\" style=\"max-width:340px;border-radius:8px;border:1px solid #cbd5e1;background:#f0fdf4\"><rect x=\"115\" y=\"10\" width=\"130\" height=\"26\" rx=\"5\" fill=\"#1e293b\"/><text x=\"180\" y=\"27\" font-size=\"11\" font-weight=\"bold\" fill=\"#ffffff\" text-anchor=\"middle\">KAMPUNG LAWEYAN</text><line x1=\"180\" y1=\"36\" x2=\"180\" y2=\"48\" stroke=\"#334155\" stroke-width=\"1.5\"/><line x1=\"65\" y1=\"48\" x2=\"295\" y2=\"48\" stroke=\"#334155\" stroke-width=\"1.5\"/><line x1=\"65\" y1=\"48\" x2=\"65\" y2=\"58\" stroke=\"#334155\" stroke-width=\"1.5\"/><line x1=\"180\" y1=\"48\" x2=\"180\" y2=\"58\" stroke=\"#334155\" stroke-width=\"1.5\"/><line x1=\"295\" y1=\"48\" x2=\"295\" y2=\"58\" stroke=\"#334155\" stroke-width=\"1.5\"/><rect x=\"15\" y=\"58\" width=\"100\" height=\"22\" rx=\"4\" fill=\"#f472b6\"/><text x=\"65\" y=\"73\" font-size=\"10\" font-weight=\"bold\" fill=\"#ffffff\" text-anchor=\"middle\">Lokasi</text><rect x=\"15\" y=\"80\" width=\"100\" height=\"62\" rx=\"4\" fill=\"#ffffff\" stroke=\"#e2e8f0\"/><text x=\"65\" y=\"114\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#0f172a\" text-anchor=\"middle\">Kota Surakarta</text><rect x=\"130\" y=\"58\" width=\"100\" height=\"22\" rx=\"4\" fill=\"#38bdf8\"/><text x=\"180\" y=\"73\" font-size=\"10\" font-weight=\"bold\" fill=\"#ffffff\" text-anchor=\"middle\">Motif Batik</text><rect x=\"130\" y=\"80\" width=\"100\" height=\"62\" rx=\"4\" fill=\"#ffffff\" stroke=\"#e2e8f0\"/><text x=\"180\" y=\"114\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#0f172a\" text-anchor=\"middle\">Tirto Tejo</text><rect x=\"245\" y=\"58\" width=\"100\" height=\"22\" rx=\"4\" fill=\"#facc15\"/><text x=\"295\" y=\"73\" font-size=\"10\" font-weight=\"bold\" fill=\"#0f172a\" text-anchor=\"middle\">Teknik Membatik</text><rect x=\"245\" y=\"80\" width=\"100\" height=\"62\" rx=\"4\" fill=\"#ffffff\" stroke=\"#e2e8f0\"/><text x=\"295\" y=\"114\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#0f172a\" text-anchor=\"middle\">Batik Tulis</text></svg>"},
     {"text": "C. Bagan 3 (Jawa Tengah | Malam Panas | Sidomukti)", "svg": "<svg viewBox=\"0 0 360 155\" width=\"100%\" style=\"max-width:340px;border-radius:8px;border:1px solid #cbd5e1;background:#f0fdf4\"><rect x=\"115\" y=\"10\" width=\"130\" height=\"26\" rx=\"5\" fill=\"#1e293b\"/><text x=\"180\" y=\"27\" font-size=\"11\" font-weight=\"bold\" fill=\"#ffffff\" text-anchor=\"middle\">KAMPUNG LAWEYAN</text><line x1=\"180\" y1=\"36\" x2=\"180\" y2=\"48\" stroke=\"#334155\" stroke-width=\"1.5\"/><line x1=\"65\" y1=\"48\" x2=\"295\" y2=\"48\" stroke=\"#334155\" stroke-width=\"1.5\"/><line x1=\"65\" y1=\"48\" x2=\"65\" y2=\"58\" stroke=\"#334155\" stroke-width=\"1.5\"/><line x1=\"180\" y1=\"48\" x2=\"180\" y2=\"58\" stroke=\"#334155\" stroke-width=\"1.5\"/><line x1=\"295\" y1=\"48\" x2=\"295\" y2=\"58\" stroke=\"#334155\" stroke-width=\"1.5\"/><rect x=\"15\" y=\"58\" width=\"100\" height=\"22\" rx=\"4\" fill=\"#f472b6\"/><text x=\"65\" y=\"73\" font-size=\"10\" font-weight=\"bold\" fill=\"#ffffff\" text-anchor=\"middle\">Lokasi</text><rect x=\"15\" y=\"80\" width=\"100\" height=\"62\" rx=\"4\" fill=\"#ffffff\" stroke=\"#e2e8f0\"/><text x=\"65\" y=\"114\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#0f172a\" text-anchor=\"middle\">Jawa Tengah</text><rect x=\"130\" y=\"58\" width=\"100\" height=\"22\" rx=\"4\" fill=\"#38bdf8\"/><text x=\"180\" y=\"73\" font-size=\"10\" font-weight=\"bold\" fill=\"#ffffff\" text-anchor=\"middle\">Motif Batik</text><rect x=\"130\" y=\"80\" width=\"100\" height=\"62\" rx=\"4\" fill=\"#ffffff\" stroke=\"#e2e8f0\"/><text x=\"180\" y=\"114\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#0f172a\" text-anchor=\"middle\">Malam Panas</text><rect x=\"245\" y=\"58\" width=\"100\" height=\"22\" rx=\"4\" fill=\"#facc15\"/><text x=\"295\" y=\"73\" font-size=\"10\" font-weight=\"bold\" fill=\"#0f172a\" text-anchor=\"middle\">Teknik Membatik</text><rect x=\"245\" y=\"80\" width=\"100\" height=\"62\" rx=\"4\" fill=\"#ffffff\" stroke=\"#e2e8f0\"/><text x=\"295\" y=\"114\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#0f172a\" text-anchor=\"middle\">Sidomukti</text></svg>"},
-    {"text": "D. Bagan 4 (Surakarta | Tembok Tinggi | Batik Cap)", "svg": "<svg viewBox=\"0 0 360 155\" width=\"100%\" style=\"max-width:340px;border-radius:8px;border:1px solid #cbd5e1;background:#f0fdf4\"><rect x=\"115\" y=\"10\" width=\"130\" height=\"26\" rx=\"5\" fill=\"#1e293b\"/><text x=\"180\" y=\"27\" font-size=\"11\" font-weight=\"bold\" fill=\"#ffffff\" text-anchor=\"middle\">KAMPUNG LAWEYAN</text><line x1=\"180\" y1=\"36\" x2=\"180\" y2=\"48\" stroke=\"#334155\" stroke-width=\"1.5\"/><line x1=\"65\" y1=\"48\" x2=\"295\" y2=\"48\" stroke=\"#334155\" stroke-width=\"1.5\"/><line x1=\"65\" y1=\"48\" x2=\"65\" y2=\"58\" stroke=\"#334155\" stroke-width=\"1.5\"/><line x1=\"180\" y1=\"48\" x2=\"180\" y2=\"58\" stroke=\"#334155\" stroke-width=\"1.5\"/><line x1=\"295\" y1=\"48\" x2=\"295\" y2=\"58\" stroke=\"#334155\" stroke-width=\"1.5\"/><rect x=\"15\" y=\"58\" width=\"100\" height=\"22\" rx=\"4\" fill=\"#f472b6\"/><text x=\"65\" y=\"73\" font-size=\"10\" font-weight=\"bold\" fill=\"#ffffff\" text-anchor=\"middle\">Lokasi</text><rect x=\"15\" y=\"80\" width=\"100\" height=\"62\" rx=\"4\" fill=\"#ffffff\" stroke=\"#e2e8f0\"/><text x=\"65\" y=\"114\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#0f172a\" text-anchor=\"middle\">Kota Surakarta</text><rect x=\"130\" y=\"58\" width=\"100\" height=\"22\" rx=\"4\" fill=\"#38bdf8\"/><text x=\"180\" y=\"73\" font-size=\"10\" font-weight="bold" fill=\"#ffffff\" text-anchor="middle">Motif Batik</text><rect x=\"130\" y=\"80\" width=\"100\" height=\"62\" rx=\"4\" fill=\"#ffffff\" stroke=\"#e2e8f0\"/><text x=\"180\" y=\"114\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#0f172a\" text-anchor=\"middle\">Tembok Tinggi</text><rect x=\"245\" y=\"58\" width=\"100\" height=\"22\" rx=\"4\" fill=\"#facc15\"/><text x=\"295\" y=\"73\" font-size=\"10\" font-weight=\"bold\" fill=\"#0f172a\" text-anchor=\"middle\">Teknik Membatik</text><rect x=\"245\" y=\"80\" width=\"100\" height=\"62\" rx=\"4\" fill=\"#ffffff\" stroke=\"#e2e8f0\"/><text x=\"295\" y=\"114\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#0f172a\" text-anchor=\"middle\">Batik Cap</text></svg>"}
+    {"text": "D. Bagan 4 (Surakarta | Tembok Tinggi | Batik Cap)", "svg": "<svg viewBox=\"0 0 360 155\" width=\"100%\" style=\"max-width:340px;border-radius:8px;border:1px solid #cbd5e1;background:#f0fdf4\"><rect x=\"115\" y=\"10\" width=\"130\" height=\"26\" rx=\"5\" fill=\"#1e293b\"/><text x=\"180\" y=\"27\" font-size=\"11\" font-weight=\"bold\" fill=\"#ffffff\" text-anchor=\"middle\">KAMPUNG LAWEYAN</text><line x1=\"180\" y1=\"36\" x2=\"180\" y2=\"48\" stroke=\"#334155\" stroke-width=\"1.5\"/><line x1=\"65\" y1=\"48\" x2=\"295\" y2=\"48\" stroke=\"#334155\" stroke-width=\"1.5\"/><line x1=\"65\" y1=\"48\" x2=\"65\" y2=\"58\" stroke=\"#334155\" stroke-width=\"1.5\"/><line x1=\"180\" y1=\"48\" x2=\"180\" y2=\"58\" stroke=\"#334155\" stroke-width=\"1.5\"/><line x1=\"295\" y1=\"48\" x2=\"295\" y2=\"58\" stroke=\"#334155\" stroke-width=\"1.5\"/><rect x=\"15\" y=\"58\" width=\"100\" height=\"22\" rx=\"4\" fill=\"#f472b6\"/><text x=\"65\" y=\"73\" font-size=\"10\" font-weight=\"bold\" fill=\"#ffffff\" text-anchor=\"middle\">Lokasi</text><rect x=\"15\" y=\"80\" width=\"100\" height=\"62\" rx=\"4\" fill=\"#ffffff\" stroke=\"#e2e8f0\"/><text x=\"65\" y=\"114\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#0f172a\" text-anchor=\"middle\">Kota Surakarta</text><rect x=\"130\" y=\"58\" width=\"100\" height=\"22\" rx=\"4\" fill=\"#38bdf8\"/><text x=\"180\" y=\"73\" font-size=\"10\" font-weight=\"bold\" fill=\"#ffffff\" text-anchor=\"middle\">Motif Batik</text><rect x=\"130\" y=\"80\" width=\"100\" height=\"62\" rx=\"4\" fill=\"#ffffff\" stroke=\"#e2e8f0\"/><text x=\"180\" y=\"114\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#0f172a\" text-anchor=\"middle\">Tembok Tinggi</text><rect x=\"245\" y=\"58\" width=\"100\" height=\"22\" rx=\"4\" fill=\"#facc15\"/><text x=\"295\" y=\"73\" font-size=\"10\" font-weight=\"bold\" fill=\"#0f172a\" text-anchor=\"middle\">Teknik Membatik</text><rect x=\"245\" y=\"80\" width=\"100\" height=\"62\" rx=\"4\" fill=\"#ffffff\" stroke=\"#e2e8f0\"/><text x=\"295\" y=\"114\" font-size=\"10.5\" font-weight="bold" fill="#0f172a" text-anchor="middle">Batik Cap</text></svg>"}
   ], "answer": 1, "explanation": "Berdasarkan teks, lokasi Kampung Laweyan berada di Kota Surakarta, salah satu motif batiknya adalah Tirto Tejo, dan teknik membatiknya meliputi Batik Tulis dan Batik Cap."},
   {"no": 2, "stimulus": "S1", "type": "mcma", "kompetensi": "Pemahaman Inferensial", "indikator": "Menjelaskan makna ungkapan yang digunakan dalam teks.", "question": "Apa maksud ungkapan \"ruang kelas terbuka\" dalam teks tersebut?\n(Pilih lebih dari satu jawaban yang benar!)", "options": ["Tempat bagi wisatawan untuk belajar praktik membatik secara langsung di luar sekolah.", "Sekolah dasar negeri yang seluruh ruang belajarnya tidak memiliki atap.", "Kawasan wisata yang memberikan pengalaman edukasi mengenai proses pembuatan batik."], "answer": [0, 2], "explanation": "Ungkapan 'ruang kelas terbuka' bermakna kias sebagai tempat wisata edukasi tempat pengunjung dapat belajar langsung membatik tulis maupun cap."},
   {"no": 3, "stimulus": "S1", "type": "kategori", "kompetensi": "Evaluasi dan Apresiasi", "indikator": "Menilai kesesuaian antarunsur dan/atau antarinformasi dalam teks.", "question": "Tiga siswa berdiskusi mengenai kesesuaian judul \"Pesona Kampung Batik Laweyan di Surakarta\" dengan isi teks:\n• Joshua: \"Judulnya sudah tepat karena seluruh paragraf membahas daya tarik dan keunikan Kampung Batik Laweyan.\"\n• Tobio: \"Menurutku judulnya kurang tepat karena teksnya lebih banyak membahas sejarah kerajaan di Jawa Tengah.\"\n• Yushi: \"Judul itu sesuai karena isinya menggambarkan keindahan arsitektur, motif batik, serta wisata edukasi di Laweyan.\"\n\nTentukan Benar atau Salah untuk setiap pernyataan berikut!", "colLabels": ["Benar", "Salah"], "rows": [{"text": "Pendapat Joshua tepat karena isi teks berfokus pada daya tarik Kampung Batik Laweyan.", "answer": 0}, {"text": "Pendapat Tobio tepat karena teks hanya membahas sejarah kerajaan abad ke-16.", "answer": 1}, {"text": "Pendapat Yushi tepat karena arsitektur dan wisata membatik dijelaskan dalam teks.", "answer": 0}], "explanation": "Joshua dan Yushi benar karena teks secara utuh membahas pesona Kampung Batik Laweyan (lokasi, arsitektur, motif, dan edukasi membatik), bukan sejarah kerajaan secara luas."},
@@ -826,8 +801,12 @@ async function loadLeaderboard(targetBodyId) {
   const tbody = document.getElementById(targetBodyId);
   tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:#64748b;">Memuat data nilai...</td></tr>`;
 
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), 8000);
+
   try {
-    const res = await fetch(API_URL);
+    const res = await fetch(API_URL, { signal: controller.signal, redirect: "follow" });
+    clearTimeout(timeoutId);
     const data = await res.json();
 
     if (!Array.isArray(data) || data.length === 0) {
@@ -848,7 +827,8 @@ async function loadLeaderboard(targetBodyId) {
       `;
     }).join("");
   } catch (err) {
-    tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:#b91c1c;">Gagal memuat data nilai. Periksa koneksi internet.</td></tr>`;
+    clearTimeout(timeoutId);
+    tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:#b91c1c;">Gagal memuat data nilai. Klik Segarkan untuk mencoba lagi.</td></tr>`;
   }
 }
 
@@ -911,6 +891,7 @@ function buildNumberGrid() {
   grid.innerHTML = '';
   QUESTIONS.forEach((q, idx) => {
     const btn = document.createElement('button');
+    btn.type = 'button';
     btn.className = 'num-btn';
     btn.textContent = q.no;
     btn.id = 'nav-num-' + idx;
@@ -1200,7 +1181,6 @@ async function submitExam() {
   document.getElementById('resultScreen').classList.remove('hidden');
   window.scrollTo({ top: 0, behavior: 'smooth' });
 
-  // Kirim nilai ke Google Sheets
   const saveStatus = document.getElementById('saveStatus');
   try {
     await fetch(API_URL, {
